@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "filmId": "empire_never_fell",
+  "mode": "draft",
+  "masterVideoPath": "/app/applet/project/empire/final/empire_never_fell_draft_360p.mp4",
+  "resolution": "640x360",
+  "videoDurationSec": 30,
+  "audioDurationSec": 30,
+  "avParityDiffSec": 0,
+  "segments": [
+    {
+      "segmentId": "seg_00",
+      "mode": "draft",
+      "vo": {
+        "ok": true,
+        "segmentId": "seg_00",
+        "voSource": "deterministic_placeholder",
+        "voAudioPath": "vo/_placeholder/seg_00.wav",
+        "wordCount": 49,
+        "captionCount": 5,
+        "slackAdjustments": 0,
+        "lockedDurationSec": 30,
+        "outLocked": "/app/applet/project/empire/renders/seg_00_draft/seg_00_locked.json",
+        "outSrt": "/app/applet/project/empire/renders/seg_00_draft/seg_00.srt",
+        "outVtt": "/app/applet/project/empire/renders/seg_00_draft/seg_00.vtt"
+      },
+      "render": {
+        "ok": true,
+        "segmentId": "seg_00",
+        "engine": "deterministic-raster",
+        "renderedNow": 0,
+        "skippedResume": 360,
+        "totalScheduledFrames": 360,
+        "pageRecycles": 0
+      },
+      "compose": {
+        "ok": true,
+        "outVideo": "/app/applet/project/empire/renders/seg_00_draft/seg_00_video.mp4",
+        "width": 640,
+        "height": 360,
+        "fps": 12,
+        "expectedDuration": 30,
+        "actualDuration": 30,
+        "driftSec": 0
+      },
+      "mix": {
+        "ok": true,
+        "outAudio": "/app/applet/project/empire/renders/seg_00_draft/seg_00_audio.wav",
+        "integratedLufs": -13.62,
+        "truePeakDbtp": -1.45,
+        "silenceKillWindows": 1,
+        "synthesizedStemCount": 8,
+        "mux": {
+          "outFinal": "/app/applet/project/empire/renders/seg_00_draft/seg_00_final.mp4",
+          "videoDurationSec": 30,
+          "audioDurationSec": 30,
+          "avParityDiffSec": 0
+        }
+      },
+      "qa": {
+        "passed": true,
+        "segmentId": "seg_00",
+        "videoPath": "/app/applet/project/empire/renders/seg_00_draft/seg_00_final.mp4",
+        "contactSheetPath": "/app/applet/project/empire/renders/seg_00_draft/contact_sheet.png",
+        "resolution": "640x360",
+        "fps": 12,
+        "frameCount": 360,
+        "videoDurationSec": 30,
+        "audioDurationSec": 30,
+        "avParityDiffSec": 0,
+        "motion": {
+          "medianDelta": 1.1814,
+          "stillPercent": 3.34,
+          "maxStillStretchSec": 0.25,
+          "blackFrameCount": 0,
+          "flashSpikeCount": 0
+        },
+        "loudness": {
+          "integratedLufs": -13.64,
+          "truePeakDbtp": -1.45
+        },
+        "failures": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1459 @@
+{
+  "capturedAt": "deterministic-stage1-baseline",
+  "fps": 24,
+  "seed": 189401,
+  "channelIds": [
+    "cel_comic",
+    "night_noir",
+    "bright_explainer",
+    "historical_doc",
+    "blocky_voxel",
+    "scifi_signal",
+    "true_crime",
+    "finance_brief",
+    "myth_lore",
+    "mystery_urban",
+    "coral_comic",
+    "shorts_kinetic_v1",
+    "longform_cinema_v1"
+  ],
+  "audioCueCount": 10,
+  "beforeBugProof": {
+    "note": "Pre-fix baseline: single buildCharacterRig3D builder used for all styles (identical pelvisY=0.84, identical chest/limb dimensions, actorSig omits styleId, no userData.styleId).",
+    "channelsCount": 13,
+    "distinctCharacterGeometryBuilders": 1,
+    "actorSigIncludesStyleId": false
+  },
+  "samples": [
+    {
+      "chId": "cel_comic",
+      "styleMode": "cel-comic",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19302,
+        2.54464,
+        9.39809
+      ],
+      "camTarget": [
+        0.00244,
+        1.79812,
+        -1.5
+      ],
+      "fov": 44,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#ffbe6b",
+      "keyIntensity": 2.35,
+      "fogColor": "#1c283d",
+      "fogDensity": 0.024,
+      "shake": 0.18
+    },
+    {
+      "chId": "cel_comic",
+      "styleMode": "cel-comic",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49104,
+        2.16233,
+        6.79439
+      ],
+      "camTarget": [
+        0.47356,
+        1.68404,
+        -0.94766
+      ],
+      "fov": 40.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#ffbe6b",
+      "keyIntensity": 2.35,
+      "fogColor": "#1c283d",
+      "fogDensity": 0.024,
+      "shake": 0.18
+    },
+    {
+      "chId": "cel_comic",
+      "styleMode": "cel-comic",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95194,
+        1.74142,
+        1.75129
+      ],
+      "camTarget": [
+        1.60068,
+        1.5255,
+        -2
+      ],
+      "fov": 34.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#ffbe6b",
+      "keyIntensity": 2.35,
+      "fogColor": "#1c283d",
+      "fogDensity": 0.024,
+      "shake": 0.42
+    },
+    {
+      "chId": "cel_comic",
+      "styleMode": "cel-comic",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.54111,
+        2.90872,
+        4.60276
+      ],
+      "camTarget": [
+        0.47415,
+        1.66387,
+        -1.78984
+      ],
+      "fov": 39.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#ffbe6b",
+      "keyIntensity": 2.35,
+      "fogColor": "#1c283d",
+      "fogDensity": 0.024,
+      "shake": 0.15
+    },
+    {
+      "chId": "night_noir",
+      "styleMode": "high-contrast-noir",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19058,
+        2.54277,
+        9.39742
+      ],
+      "camTarget": [
+        0.0033,
+        1.79747,
+        -1.5
+      ],
+      "fov": 41,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#ff9f3f",
+      "keyIntensity": 2.45,
+      "fogColor": "#0a101d",
+      "fogDensity": 0.036,
+      "shake": 0.18
+    },
+    {
+      "chId": "night_noir",
+      "styleMode": "high-contrast-noir",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49092,
+        2.16474,
+        6.79379
+      ],
+      "camTarget": [
+        0.47361,
+        1.68488,
+        -0.94766
+      ],
+      "fov": 37.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#ff9f3f",
+      "keyIntensity": 2.45,
+      "fogColor": "#0a101d",
+      "fogDensity": 0.036,
+      "shake": 0.18
+    },
+    {
+      "chId": "night_noir",
+      "styleMode": "high-contrast-noir",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95262,
+        1.74192,
+        1.75175
+      ],
+      "camTarget": [
+        1.60092,
+        1.52567,
+        -2
+      ],
+      "fov": 31.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#ff9f3f",
+      "keyIntensity": 2.45,
+      "fogColor": "#0a101d",
+      "fogDensity": 0.036,
+      "shake": 0.42
+    },
+    {
+      "chId": "night_noir",
+      "styleMode": "high-contrast-noir",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.54182,
+        2.90932,
+        4.60264
+      ],
+      "camTarget": [
+        0.4744,
+        1.66408,
+        -1.78984
+      ],
+      "fov": 36.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#ff9f3f",
+      "keyIntensity": 2.45,
+      "fogColor": "#0a101d",
+      "fogDensity": 0.036,
+      "shake": 0.15
+    },
+    {
+      "chId": "bright_explainer",
+      "styleMode": "flat-lowpoly",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19826,
+        2.54866,
+        9.39952
+      ],
+      "camTarget": [
+        0.00061,
+        1.79953,
+        -1.5
+      ],
+      "fov": 46,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#fff3db",
+      "keyIntensity": 2.55,
+      "fogColor": "#c9dff0",
+      "fogDensity": 0.013,
+      "shake": 0.18
+    },
+    {
+      "chId": "bright_explainer",
+      "styleMode": "flat-lowpoly",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49132,
+        2.15718,
+        6.79567
+      ],
+      "camTarget": [
+        0.47347,
+        1.68224,
+        -0.94766
+      ],
+      "fov": 42.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#fff3db",
+      "keyIntensity": 2.55,
+      "fogColor": "#c9dff0",
+      "fogDensity": 0.013,
+      "shake": 0.18
+    },
+    {
+      "chId": "bright_explainer",
+      "styleMode": "flat-lowpoly",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95049,
+        1.74036,
+        1.75032
+      ],
+      "camTarget": [
+        1.60017,
+        1.52512,
+        -2
+      ],
+      "fov": 36.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#fff3db",
+      "keyIntensity": 2.55,
+      "fogColor": "#c9dff0",
+      "fogDensity": 0.013,
+      "shake": 0.42
+    },
+    {
+      "chId": "bright_explainer",
+      "styleMode": "flat-lowpoly",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.53957,
+        2.90745,
+        4.60303
+      ],
+      "camTarget": [
+        0.47362,
+        1.66343,
+        -1.78984
+      ],
+      "fov": 41.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#fff3db",
+      "keyIntensity": 2.55,
+      "fogColor": "#c9dff0",
+      "fogDensity": 0.013,
+      "shake": 0.15
+    },
+    {
+      "chId": "historical_doc",
+      "styleMode": "stylized-3d",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19686,
+        2.54759,
+        9.39914
+      ],
+      "camTarget": [
+        0.0011,
+        1.79916,
+        -1.5
+      ],
+      "fov": 42,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#f2c98a",
+      "keyIntensity": 2.35,
+      "fogColor": "#2c261f",
+      "fogDensity": 0.025,
+      "shake": 0.18
+    },
+    {
+      "chId": "historical_doc",
+      "styleMode": "stylized-3d",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49124,
+        2.15856,
+        6.79533
+      ],
+      "camTarget": [
+        0.47349,
+        1.68272,
+        -0.94766
+      ],
+      "fov": 38.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#f2c98a",
+      "keyIntensity": 2.35,
+      "fogColor": "#2c261f",
+      "fogDensity": 0.025,
+      "shake": 0.18
+    },
+    {
+      "chId": "historical_doc",
+      "styleMode": "stylized-3d",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95087,
+        1.74064,
+        1.75058
+      ],
+      "camTarget": [
+        1.60031,
+        1.52522,
+        -2
+      ],
+      "fov": 32.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#f2c98a",
+      "keyIntensity": 2.35,
+      "fogColor": "#2c261f",
+      "fogDensity": 0.025,
+      "shake": 0.42
+    },
+    {
+      "chId": "historical_doc",
+      "styleMode": "stylized-3d",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.53998,
+        2.90779,
+        4.60296
+      ],
+      "camTarget": [
+        0.47376,
+        1.66355,
+        -1.78984
+      ],
+      "fov": 37.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#f2c98a",
+      "keyIntensity": 2.35,
+      "fogColor": "#2c261f",
+      "fogDensity": 0.025,
+      "shake": 0.15
+    },
+    {
+      "chId": "blocky_voxel",
+      "styleMode": "flat-lowpoly",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19546,
+        2.54652,
+        9.39876
+      ],
+      "camTarget": [
+        0.00159,
+        1.79878,
+        -1.5
+      ],
+      "fov": 48,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#fff0c4",
+      "keyIntensity": 2.5,
+      "fogColor": "#2e4c73",
+      "fogDensity": 0.017,
+      "shake": 0.18
+    },
+    {
+      "chId": "blocky_voxel",
+      "styleMode": "flat-lowpoly",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49117,
+        2.15993,
+        6.79499
+      ],
+      "camTarget": [
+        0.47352,
+        1.6832,
+        -0.94766
+      ],
+      "fov": 44.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#fff0c4",
+      "keyIntensity": 2.5,
+      "fogColor": "#2e4c73",
+      "fogDensity": 0.017,
+      "shake": 0.18
+    },
+    {
+      "chId": "blocky_voxel",
+      "styleMode": "flat-lowpoly",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95126,
+        1.74092,
+        1.75084
+      ],
+      "camTarget": [
+        1.60044,
+        1.52532,
+        -2
+      ],
+      "fov": 38.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#fff0c4",
+      "keyIntensity": 2.5,
+      "fogColor": "#2e4c73",
+      "fogDensity": 0.017,
+      "shake": 0.42
+    },
+    {
+      "chId": "blocky_voxel",
+      "styleMode": "flat-lowpoly",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.54039,
+        2.90813,
+        4.60289
+      ],
+      "camTarget": [
+        0.4739,
+        1.66367,
+        -1.78984
+      ],
+      "fov": 43.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#fff0c4",
+      "keyIntensity": 2.5,
+      "fogColor": "#2e4c73",
+      "fogDensity": 0.017,
+      "shake": 0.15
+    },
+    {
+      "chId": "scifi_signal",
+      "styleMode": "stylized-3d",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19616,
+        2.54705,
+        9.39895
+      ],
+      "camTarget": [
+        0.00134,
+        1.79897,
+        -1.5
+      ],
+      "fov": 47,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#8ce2f0",
+      "keyIntensity": 2.35,
+      "fogColor": "#111b30",
+      "fogDensity": 0.028,
+      "shake": 0.18
+    },
+    {
+      "chId": "scifi_signal",
+      "styleMode": "stylized-3d",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49121,
+        2.15924,
+        6.79516
+      ],
+      "camTarget": [
+        0.47351,
+        1.68296,
+        -0.94766
+      ],
+      "fov": 43.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#8ce2f0",
+      "keyIntensity": 2.35,
+      "fogColor": "#111b30",
+      "fogDensity": 0.028,
+      "shake": 0.18
+    },
+    {
+      "chId": "scifi_signal",
+      "styleMode": "stylized-3d",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95107,
+        1.74078,
+        1.75071
+      ],
+      "camTarget": [
+        1.60037,
+        1.52527,
+        -2
+      ],
+      "fov": 37.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#8ce2f0",
+      "keyIntensity": 2.35,
+      "fogColor": "#111b30",
+      "fogDensity": 0.028,
+      "shake": 0.42
+    },
+    {
+      "chId": "scifi_signal",
+      "styleMode": "stylized-3d",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.54019,
+        2.90796,
+        4.60293
+      ],
+      "camTarget": [
+        0.47383,
+        1.66361,
+        -1.78984
+      ],
+      "fov": 42.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#8ce2f0",
+      "keyIntensity": 2.35,
+      "fogColor": "#111b30",
+      "fogDensity": 0.028,
+      "shake": 0.15
+    },
+    {
+      "chId": "true_crime",
+      "styleMode": "high-contrast-noir",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.18988,
+        2.54223,
+        9.39723
+      ],
+      "camTarget": [
+        0.00354,
+        1.79728,
+        -1.5
+      ],
+      "fov": 40,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#e8bc7a",
+      "keyIntensity": 2.35,
+      "fogColor": "#161a20",
+      "fogDensity": 0.035,
+      "shake": 0.18
+    },
+    {
+      "chId": "true_crime",
+      "styleMode": "high-contrast-noir",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49088,
+        2.16542,
+        6.79362
+      ],
+      "camTarget": [
+        0.47362,
+        1.68512,
+        -0.94766
+      ],
+      "fov": 36.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#e8bc7a",
+      "keyIntensity": 2.35,
+      "fogColor": "#161a20",
+      "fogDensity": 0.035,
+      "shake": 0.18
+    },
+    {
+      "chId": "true_crime",
+      "styleMode": "high-contrast-noir",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95282,
+        1.74206,
+        1.75188
+      ],
+      "camTarget": [
+        1.60099,
+        1.52572,
+        -2
+      ],
+      "fov": 30.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#e8bc7a",
+      "keyIntensity": 2.35,
+      "fogColor": "#161a20",
+      "fogDensity": 0.035,
+      "shake": 0.42
+    },
+    {
+      "chId": "true_crime",
+      "styleMode": "high-contrast-noir",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.54203,
+        2.90949,
+        4.6026
+      ],
+      "camTarget": [
+        0.47448,
+        1.66414,
+        -1.78984
+      ],
+      "fov": 35.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#e8bc7a",
+      "keyIntensity": 2.35,
+      "fogColor": "#161a20",
+      "fogDensity": 0.035,
+      "shake": 0.15
+    },
+    {
+      "chId": "finance_brief",
+      "styleMode": "flat-lowpoly",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19895,
+        2.5492,
+        9.39971
+      ],
+      "camTarget": [
+        0.00037,
+        1.79972,
+        -1.5
+      ],
+      "fov": 45,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#fff5e0",
+      "keyIntensity": 2.5,
+      "fogColor": "#e1e8ee",
+      "fogDensity": 0.012,
+      "shake": 0.18
+    },
+    {
+      "chId": "finance_brief",
+      "styleMode": "flat-lowpoly",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49135,
+        2.1565,
+        6.79584
+      ],
+      "camTarget": [
+        0.47346,
+        1.682,
+        -0.94766
+      ],
+      "fov": 41.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#fff5e0",
+      "keyIntensity": 2.5,
+      "fogColor": "#e1e8ee",
+      "fogDensity": 0.012,
+      "shake": 0.18
+    },
+    {
+      "chId": "finance_brief",
+      "styleMode": "flat-lowpoly",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95029,
+        1.74021,
+        1.75019
+      ],
+      "camTarget": [
+        1.6001,
+        1.52507,
+        -2
+      ],
+      "fov": 35.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#fff5e0",
+      "keyIntensity": 2.5,
+      "fogColor": "#e1e8ee",
+      "fogDensity": 0.012,
+      "shake": 0.42
+    },
+    {
+      "chId": "finance_brief",
+      "styleMode": "flat-lowpoly",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.53937,
+        2.90729,
+        4.60307
+      ],
+      "camTarget": [
+        0.47354,
+        1.66337,
+        -1.78984
+      ],
+      "fov": 40.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#fff5e0",
+      "keyIntensity": 2.5,
+      "fogColor": "#e1e8ee",
+      "fogDensity": 0.012,
+      "shake": 0.15
+    },
+    {
+      "chId": "myth_lore",
+      "styleMode": "cel-comic",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19512,
+        2.54625,
+        9.39866
+      ],
+      "camTarget": [
+        0.00171,
+        1.79869,
+        -1.5
+      ],
+      "fov": 48,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#ffb347",
+      "keyIntensity": 2.55,
+      "fogColor": "#331f38",
+      "fogDensity": 0.028,
+      "shake": 0.18
+    },
+    {
+      "chId": "myth_lore",
+      "styleMode": "cel-comic",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49115,
+        2.16027,
+        6.7949
+      ],
+      "camTarget": [
+        0.47353,
+        1.68332,
+        -0.94766
+      ],
+      "fov": 44.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#ffb347",
+      "keyIntensity": 2.55,
+      "fogColor": "#331f38",
+      "fogDensity": 0.028,
+      "shake": 0.18
+    },
+    {
+      "chId": "myth_lore",
+      "styleMode": "cel-comic",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95136,
+        1.74099,
+        1.75091
+      ],
+      "camTarget": [
+        1.60048,
+        1.52535,
+        -2
+      ],
+      "fov": 38.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#ffb347",
+      "keyIntensity": 2.55,
+      "fogColor": "#331f38",
+      "fogDensity": 0.028,
+      "shake": 0.42
+    },
+    {
+      "chId": "myth_lore",
+      "styleMode": "cel-comic",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.54049,
+        2.90822,
+        4.60287
+      ],
+      "camTarget": [
+        0.47394,
+        1.6637,
+        -1.78984
+      ],
+      "fov": 43.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#ffb347",
+      "keyIntensity": 2.55,
+      "fogColor": "#331f38",
+      "fogDensity": 0.028,
+      "shake": 0.15
+    },
+    {
+      "chId": "mystery_urban",
+      "styleMode": "stylized-3d",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19197,
+        2.54384,
+        9.3978
+      ],
+      "camTarget": [
+        0.00281,
+        1.79784,
+        -1.5
+      ],
+      "fov": 42,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#ebc06e",
+      "keyIntensity": 2.25,
+      "fogColor": "#122428",
+      "fogDensity": 0.032,
+      "shake": 0.18
+    },
+    {
+      "chId": "mystery_urban",
+      "styleMode": "stylized-3d",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49099,
+        2.16336,
+        6.79413
+      ],
+      "camTarget": [
+        0.47358,
+        1.6844,
+        -0.94766
+      ],
+      "fov": 38.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#ebc06e",
+      "keyIntensity": 2.25,
+      "fogColor": "#122428",
+      "fogDensity": 0.032,
+      "shake": 0.18
+    },
+    {
+      "chId": "mystery_urban",
+      "styleMode": "stylized-3d",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95224,
+        1.74163,
+        1.75149
+      ],
+      "camTarget": [
+        1.60078,
+        1.52557,
+        -2
+      ],
+      "fov": 32.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#ebc06e",
+      "keyIntensity": 2.25,
+      "fogColor": "#122428",
+      "fogDensity": 0.032,
+      "shake": 0.42
+    },
+    {
+      "chId": "mystery_urban",
+      "styleMode": "stylized-3d",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.54142,
+        2.90898,
+        4.60271
+      ],
+      "camTarget": [
+        0.47426,
+        1.66396,
+        -1.78984
+      ],
+      "fov": 37.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#ebc06e",
+      "keyIntensity": 2.25,
+      "fogColor": "#122428",
+      "fogDensity": 0.032,
+      "shake": 0.15
+    },
+    {
+      "chId": "coral_comic",
+      "styleMode": "coral_comic",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19302,
+        2.54464,
+        9.39809
+      ],
+      "camTarget": [
+        0.00244,
+        1.79812,
+        -1.5
+      ],
+      "fov": 44,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#f48c6a",
+      "keyIntensity": 2.5,
+      "fogColor": "#17325e",
+      "fogDensity": 0.015,
+      "shake": 0.18
+    },
+    {
+      "chId": "coral_comic",
+      "styleMode": "coral_comic",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49104,
+        2.16233,
+        6.79439
+      ],
+      "camTarget": [
+        0.47356,
+        1.68404,
+        -0.94766
+      ],
+      "fov": 40.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#f48c6a",
+      "keyIntensity": 2.5,
+      "fogColor": "#17325e",
+      "fogDensity": 0.015,
+      "shake": 0.18
+    },
+    {
+      "chId": "coral_comic",
+      "styleMode": "coral_comic",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95194,
+        1.74142,
+        1.75129
+      ],
+      "camTarget": [
+        1.60068,
+        1.5255,
+        -2
+      ],
+      "fov": 34.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#f48c6a",
+      "keyIntensity": 2.5,
+      "fogColor": "#17325e",
+      "fogDensity": 0.015,
+      "shake": 0.42
+    },
+    {
+      "chId": "coral_comic",
+      "styleMode": "coral_comic",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.54111,
+        2.90872,
+        4.60276
+      ],
+      "camTarget": [
+        0.47415,
+        1.66387,
+        -1.78984
+      ],
+      "fov": 39.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#f48c6a",
+      "keyIntensity": 2.5,
+      "fogColor": "#17325e",
+      "fogDensity": 0.015,
+      "shake": 0.15
+    },
+    {
+      "chId": "shorts_kinetic_v1",
+      "styleMode": "coral_comic",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19197,
+        2.54384,
+        9.3978
+      ],
+      "camTarget": [
+        0.00281,
+        1.79784,
+        -1.5
+      ],
+      "fov": 44,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#ffb36b",
+      "keyIntensity": 2.65,
+      "fogColor": "#1e3a66",
+      "fogDensity": 0.022,
+      "shake": 0.18
+    },
+    {
+      "chId": "shorts_kinetic_v1",
+      "styleMode": "coral_comic",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.49099,
+        2.16336,
+        6.79413
+      ],
+      "camTarget": [
+        0.47358,
+        1.6844,
+        -0.94766
+      ],
+      "fov": 40.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#ffb36b",
+      "keyIntensity": 2.65,
+      "fogColor": "#1e3a66",
+      "fogDensity": 0.022,
+      "shake": 0.18
+    },
+    {
+      "chId": "shorts_kinetic_v1",
+      "styleMode": "coral_comic",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95224,
+        1.74163,
+        1.75149
+      ],
+      "camTarget": [
+        1.60078,
+        1.52557,
+        -2
+      ],
+      "fov": 34.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#ffb36b",
+      "keyIntensity": 2.65,
+      "fogColor": "#1e3a66",
+      "fogDensity": 0.022,
+      "shake": 0.42
+    },
+    {
+      "chId": "shorts_kinetic_v1",
+      "styleMode": "coral_comic",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.54142,
+        2.90898,
+        4.60271
+      ],
+      "camTarget": [
+        0.47426,
+        1.66396,
+        -1.78984
+      ],
+      "fov": 39.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#ffb36b",
+      "keyIntensity": 2.65,
+      "fogColor": "#1e3a66",
+      "fogDensity": 0.022,
+      "shake": 0.15
+    },
+    {
+      "chId": "longform_cinema_v1",
+      "styleMode": "cel-comic",
+      "frame": 0,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -9.19407,
+        2.54545,
+        9.39838
+      ],
+      "camTarget": [
+        0.00208,
+        1.79841,
+        -1.5
+      ],
+      "fov": 44,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyColor": "#ffc478",
+      "keyIntensity": 2.55,
+      "fogColor": "#1c2e45",
+      "fogDensity": 0.02,
+      "shake": 0.18
+    },
+    {
+      "chId": "longform_cinema_v1",
+      "styleMode": "cel-comic",
+      "frame": 30,
+      "beatId": "b-01",
+      "env": "european_quay",
+      "camPos": [
+        -5.4911,
+        2.1613,
+        6.79464
+      ],
+      "camTarget": [
+        0.47355,
+        1.68368,
+        -0.94766
+      ],
+      "fov": 40.84375,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyColor": "#ffc478",
+      "keyIntensity": 2.55,
+      "fogColor": "#1c2e45",
+      "fogDensity": 0.02,
+      "shake": 0.18
+    },
+    {
+      "chId": "longform_cinema_v1",
+      "styleMode": "cel-comic",
+      "frame": 120,
+      "beatId": "b-03",
+      "env": "european_quay",
+      "camPos": [
+        1.95165,
+        1.74121,
+        1.7511
+      ],
+      "camTarget": [
+        1.60058,
+        1.52542,
+        -2
+      ],
+      "fov": 34.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyColor": "#ffc478",
+      "keyIntensity": 2.55,
+      "fogColor": "#1c2e45",
+      "fogDensity": 0.02,
+      "shake": 0.42
+    },
+    {
+      "chId": "longform_cinema_v1",
+      "styleMode": "cel-comic",
+      "frame": 210,
+      "beatId": "b-05",
+      "env": "european_quay",
+      "camPos": [
+        3.5408,
+        2.90847,
+        4.60282
+      ],
+      "camTarget": [
+        0.47405,
+        1.66379,
+        -1.78984
+      ],
+      "fov": 39.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyColor": "#ffc478",
+      "keyIntensity": 2.55,
+      "fogColor": "#1c2e45",
+      "fogDensity": 0.02,
+      "shake": 0.15
+    }
+  ]
+}

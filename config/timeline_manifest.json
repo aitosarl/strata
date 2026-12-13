@@ -1,0 +1,335 @@
+{
+  "title": "The Last Tram to Gare du Nord",
+  "subtitle": "Episode 04 — A Rain-Soaked Brussels Noir Short",
+  "fps": 24,
+  "aspectRatio": "9:16",
+  "audio": {
+    "bpm": 88,
+    "masterGain": 0.8,
+    "rainLevel": 0.42,
+    "scoreLevel": 0.58,
+    "foleyLevel": 0.72
+  },
+  "beats": [
+    {
+      "id": "beat-01",
+      "title": "01. Canal Mist Establish",
+      "startSec": 0,
+      "durationSec": 4.8,
+      "environment": "canal_bridge",
+      "lightingPreset": "amber_sunset",
+      "weather": {
+        "rainIntensity": 0.35,
+        "windAngleDeg": -10,
+        "fogDensity": 0.45
+      },
+      "camera": {
+        "move": "ease_pan",
+        "startX": -72,
+        "endX": 22,
+        "startY": -18,
+        "endY": 6,
+        "startZoom": 0.94,
+        "endZoom": 1.08,
+        "tiltDeg": 0,
+        "shakeIntensity": 0.25,
+        "focalPlane": 1.0,
+        "dofBlurPx": 2.4
+      },
+      "transitionIn": {
+        "type": "none",
+        "durationSec": 0
+      },
+      "characters": [
+        {
+          "id": "moreau-01",
+          "archetype": "inspector",
+          "x": 0.48,
+          "y": 0.77,
+          "zPlane": 1.0,
+          "scale": 1.02,
+          "facing": 1,
+          "headAngle": "three_quarter",
+          "pose": "waiting",
+          "expression": "stoic",
+          "prop": "cigarette",
+          "talking": true
+        }
+      ],
+      "caption": {
+        "text": "The clock on Rue Saint-Denis stopped seven minutes before midnight.",
+        "emphasis": ["stopped", "midnight."]
+      },
+      "audioCues": [
+        { "offsetSec": 0.1, "type": "bass_pulse" },
+        { "offsetSec": 1.4, "type": "lighter_click" },
+        { "offsetSec": 2.6, "type": "chord_sting" }
+      ]
+    },
+    {
+      "id": "beat-02",
+      "title": "02. Whip Pan into the Passage",
+      "startSec": 4.8,
+      "durationSec": 4.6,
+      "environment": "rain_alley",
+      "lightingPreset": "sodium_rain",
+      "weather": {
+        "rainIntensity": 0.82,
+        "windAngleDeg": -16,
+        "fogDensity": 0.32
+      },
+      "camera": {
+        "move": "dolly_push",
+        "startX": -26,
+        "endX": 14,
+        "startY": 10,
+        "endY": -8,
+        "startZoom": 1.02,
+        "endZoom": 1.34,
+        "tiltDeg": -1.8,
+        "shakeIntensity": 0.55,
+        "focalPlane": 1.0,
+        "dofBlurPx": 4.2
+      },
+      "transitionIn": {
+        "type": "whip_pan_right",
+        "durationSec": 0.34
+      },
+      "characters": [
+        {
+          "id": "courier-02",
+          "archetype": "courier",
+          "x": 0.34,
+          "y": 0.78,
+          "zPlane": 1.0,
+          "scale": 1.06,
+          "facing": 1,
+          "headAngle": "profile",
+          "pose": "walking",
+          "expression": "suspicious",
+          "prop": "briefcase",
+          "talking": true
+        },
+        {
+          "id": "informant-02",
+          "archetype": "informant",
+          "x": 0.76,
+          "y": 0.74,
+          "zPlane": 0.62,
+          "scale": 0.78,
+          "facing": -1,
+          "headAngle": "three_quarter",
+          "pose": "waiting",
+          "expression": "grim",
+          "prop": "umbrella",
+          "talking": false
+        }
+      ],
+      "caption": {
+        "text": "She carried the brass ledger past three shuttered doors without looking back.",
+        "emphasis": ["brass", "ledger", "back."]
+      },
+      "audioCues": [
+        { "offsetSec": 0.0, "type": "whip_whoosh" },
+        { "offsetSec": 0.7, "type": "footsteps" },
+        { "offsetSec": 1.9, "type": "footsteps" },
+        { "offsetSec": 3.2, "type": "bass_pulse" }
+      ]
+    },
+    {
+      "id": "beat-03",
+      "title": "03. Crash Zoom — The Glare",
+      "startSec": 9.4,
+      "durationSec": 4.4,
+      "environment": "cafe_noir",
+      "lightingPreset": "navy_night",
+      "weather": {
+        "rainIntensity": 0.74,
+        "windAngleDeg": -14,
+        "fogDensity": 0.38
+      },
+      "camera": {
+        "move": "crash_zoom",
+        "startX": 10,
+        "endX": -4,
+        "startY": -26,
+        "endY": -56,
+        "startZoom": 1.18,
+        "endZoom": 1.82,
+        "tiltDeg": 3.2,
+        "shakeIntensity": 0.78,
+        "focalPlane": 1.0,
+        "dofBlurPx": 7.5
+      },
+      "transitionIn": {
+        "type": "match_cut_iris",
+        "durationSec": 0.38
+      },
+      "characters": [
+        {
+          "id": "moreau-03",
+          "archetype": "inspector",
+          "x": 0.51,
+          "y": 0.85,
+          "zPlane": 1.0,
+          "scale": 1.24,
+          "facing": 1,
+          "headAngle": "front",
+          "pose": "coat_turn",
+          "expression": "alarmed",
+          "prop": "lantern",
+          "talking": true
+        }
+      ],
+      "caption": {
+        "text": "One reflection in the rain-streaked glass told Moreau everything.",
+        "emphasis": ["reflection", "everything."]
+      },
+      "audioCues": [
+        { "offsetSec": 0.05, "type": "thunder_crack" },
+        { "offsetSec": 0.4, "type": "chord_sting" },
+        { "offsetSec": 2.4, "type": "bass_pulse" }
+      ]
+    },
+    {
+      "id": "beat-04",
+      "title": "04. Viaduct Pursuit",
+      "startSec": 13.8,
+      "durationSec": 5.0,
+      "environment": "metro_overpass",
+      "lightingPreset": "sodium_rain",
+      "weather": {
+        "rainIntensity": 0.92,
+        "windAngleDeg": -22,
+        "fogDensity": 0.28
+      },
+      "camera": {
+        "move": "dutch_rise",
+        "startX": -68,
+        "endX": 62,
+        "startY": 24,
+        "endY": -14,
+        "startZoom": 0.98,
+        "endZoom": 1.22,
+        "tiltDeg": -4.2,
+        "shakeIntensity": 0.95,
+        "focalPlane": 1.0,
+        "dofBlurPx": 3.8
+      },
+      "transitionIn": {
+        "type": "ink_wipe",
+        "durationSec": 0.36
+      },
+      "characters": [
+        {
+          "id": "courier-04",
+          "archetype": "courier",
+          "x": 0.62,
+          "y": 0.78,
+          "zPlane": 1.0,
+          "scale": 1.04,
+          "facing": 1,
+          "headAngle": "profile",
+          "pose": "running",
+          "expression": "alarmed",
+          "prop": "briefcase",
+          "talking": false
+        },
+        {
+          "id": "moreau-04",
+          "archetype": "inspector",
+          "x": 0.25,
+          "y": 0.8,
+          "zPlane": 1.12,
+          "scale": 1.08,
+          "facing": 1,
+          "headAngle": "profile",
+          "pose": "pointing",
+          "expression": "grim",
+          "prop": "none",
+          "talking": true
+        }
+      ],
+      "caption": {
+        "text": "Steel wheels screamed over the viaduct — the last northbound tram was pulling out!",
+        "emphasis": ["screamed", "last", "tram"]
+      },
+      "audioCues": [
+        { "offsetSec": 0.0, "type": "whip_whoosh" },
+        { "offsetSec": 0.4, "type": "tram_bell" },
+        { "offsetSec": 1.2, "type": "footsteps" },
+        { "offsetSec": 2.3, "type": "footsteps" },
+        { "offsetSec": 3.4, "type": "tram_bell" }
+      ]
+    },
+    {
+      "id": "beat-05",
+      "title": "05. Rooftop Silhouette Denouement",
+      "startSec": 18.8,
+      "durationSec": 5.2,
+      "environment": "rooftop_chase",
+      "lightingPreset": "overcast_slate",
+      "weather": {
+        "rainIntensity": 0.22,
+        "windAngleDeg": -8,
+        "fogDensity": 0.52
+      },
+      "camera": {
+        "move": "parallax_orbit",
+        "startX": 30,
+        "endX": -24,
+        "startY": -8,
+        "endY": -26,
+        "startZoom": 1.14,
+        "endZoom": 0.92,
+        "tiltDeg": 1.2,
+        "shakeIntensity": 0.22,
+        "focalPlane": 1.0,
+        "dofBlurPx": 3.1
+      },
+      "transitionIn": {
+        "type": "cross_dissolve",
+        "durationSec": 0.55
+      },
+      "characters": [
+        {
+          "id": "moreau-05",
+          "archetype": "inspector",
+          "x": 0.42,
+          "y": 0.78,
+          "zPlane": 1.0,
+          "scale": 1.0,
+          "facing": 1,
+          "headAngle": "three_quarter",
+          "pose": "looking_up",
+          "expression": "stoic",
+          "prop": "cigarette",
+          "talking": true
+        },
+        {
+          "id": "informant-05",
+          "archetype": "informant",
+          "x": 0.72,
+          "y": 0.79,
+          "zPlane": 0.85,
+          "scale": 0.9,
+          "facing": -1,
+          "headAngle": "profile",
+          "pose": "waiting",
+          "expression": "suspicious",
+          "prop": "umbrella",
+          "talking": false
+        }
+      ],
+      "caption": {
+        "text": "Dawn broke over the zinc roofs. The train left empty — and the cipher was gone.",
+        "emphasis": ["Dawn", "empty", "cipher"]
+      },
+      "audioCues": [
+        { "offsetSec": 0.2, "type": "chord_sting" },
+        { "offsetSec": 2.1, "type": "bass_pulse" },
+        { "offsetSec": 3.8, "type": "lighter_click" }
+      ]
+    }
+  ]
+}

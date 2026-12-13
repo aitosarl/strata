@@ -1,0 +1,761 @@
+{
+  "version": 1,
+  "filmId": "empire_never_fell",
+  "filmTitle": "The Empire That Never Fell",
+  "segmentId": "seg_00",
+  "segmentTitle": "Segment 0: Cold Open",
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "seed": 19690720,
+  "durationSec": 30,
+  "voCues": [
+    {
+      "cueId": "V0.01",
+      "text": "Three AM in the Moscow archive. The clocks never stopped at 1991.",
+      "shotId": "0.1",
+      "targetStart": 0.45,
+      "targetEnd": 3.75
+    },
+    {
+      "cueId": "V0.02",
+      "text": "On paper, four Soviet megaprojects died in the steppe.",
+      "shotId": "0.3",
+      "targetStart": 7.25,
+      "targetEnd": 10.25
+    },
+    {
+      "cueId": "V0.03",
+      "text": "Every dossier was stamped cancelled. Except three telemetry channels never went dark.",
+      "shotId": "0.5",
+      "targetStart": 14.2,
+      "targetEnd": 17.3
+    },
+    {
+      "cueId": "V0.04",
+      "text": "Two corridors. Two timelines. One empire that refused to fall.",
+      "shotId": "0.7",
+      "targetStart": 20.75,
+      "targetEnd": 23.75
+    },
+    {
+      "cueId": "V0.05",
+      "text": "Baikonur Complex 110. Ignition sequence resumed.",
+      "shotId": "0.9",
+      "targetStart": 27.3,
+      "targetEnd": 29.75
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "0.1",
+      "title": "Predawn Archival Desk Establishing (03:00)",
+      "t0": 0,
+      "t1": 4,
+      "absorbSlack": true,
+      "renderMode": "scene3d",
+      "setId": "set_a_desk",
+      "setParams": {
+        "era": "1969",
+        "lampOn": true,
+        "lampIntensity": 1.15,
+        "blindsState": "predawn",
+        "monitorType": "crt",
+        "wallPhotoCount": 4,
+        "cardsFlipped": [
+          0,
+          0,
+          0
+        ],
+        "clockHour": 3,
+        "clockMinute": 0,
+        "props": [
+          "rotary_phone",
+          "tea_glass"
+        ]
+      },
+      "camera": {
+        "posStart": [
+          -0.35,
+          1.52,
+          2.55
+        ],
+        "posEnd": [
+          0.12,
+          1.4,
+          2.05
+        ],
+        "targetStart": [
+          0,
+          1.02,
+          -0.1
+        ],
+        "targetEnd": [
+          0.05,
+          0.98,
+          -0.15
+        ],
+        "fovStart": 42,
+        "fovEnd": 38,
+        "easing": "easeInOut",
+        "fStop": 3.5,
+        "focalLengthMm": 42
+      },
+      "gradeWarmth": 0.08
+    },
+    {
+      "shotId": "0.2",
+      "title": "Close Push on 03:00 Clock & Rotary Phone",
+      "t0": 4,
+      "t1": 7,
+      "renderMode": "scene3d",
+      "setId": "set_a_desk",
+      "setParams": {
+        "era": "1969",
+        "lampOn": true,
+        "lampIntensity": 1.25,
+        "blindsState": "predawn",
+        "monitorType": "crt",
+        "wallPhotoCount": 4,
+        "cardsFlipped": [
+          0,
+          0,
+          0
+        ],
+        "clockHour": 3,
+        "clockMinute": 0,
+        "props": [
+          "rotary_phone",
+          "tea_glass"
+        ]
+      },
+      "camera": {
+        "posStart": [
+          -0.62,
+          1.24,
+          1.48
+        ],
+        "posEnd": [
+          -0.42,
+          1.14,
+          1.08
+        ],
+        "targetStart": [
+          -0.38,
+          0.92,
+          0.05
+        ],
+        "targetEnd": [
+          -0.3,
+          0.9,
+          0.05
+        ],
+        "fovStart": 35,
+        "fovEnd": 30,
+        "easing": "easeOut",
+        "fStop": 2.4,
+        "focalLengthMm": 55
+      },
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "gradeWarmth": 0.12
+    },
+    {
+      "shotId": "0.3",
+      "title": "World Map Telemetry — Baikonur Site 110 Pin",
+      "t0": 7,
+      "t1": 10.5,
+      "renderMode": "screen2d",
+      "setId": "set_a_desk",
+      "camera": {
+        "posStart": [
+          0,
+          1.4,
+          2.2
+        ],
+        "posEnd": [
+          0,
+          1.4,
+          2.2
+        ],
+        "targetStart": [
+          0,
+          1,
+          0
+        ],
+        "targetEnd": [
+          0,
+          1,
+          0
+        ],
+        "easing": "linear"
+      },
+      "screenSpec": {
+        "kind": "world_map",
+        "title": "GLOBAL LAUNCH & TELEMETRY NETWORK",
+        "subtitle": "CLASSIFIED ARCHIVE OVERLAY // OKB-1",
+        "yearLabel": "1969",
+        "phosphor": "teal",
+        "pins": [
+          {
+            "id": "moscow",
+            "label": "MOSCOW OKB-1",
+            "x": 0.51,
+            "y": 0.3,
+            "color": "amber",
+            "pulse": false
+          },
+          {
+            "id": "baikonur",
+            "label": "BAIKONUR 110",
+            "x": 0.63,
+            "y": 0.4,
+            "color": "red",
+            "pulse": true
+          },
+          {
+            "id": "cape",
+            "label": "CAPE KENNEDY",
+            "x": 0.24,
+            "y": 0.44,
+            "color": "teal",
+            "pulse": false
+          }
+        ],
+        "threads": [
+          {
+            "from": [
+              0.51,
+              0.3
+            ],
+            "to": [
+              0.63,
+              0.4
+            ],
+            "color": "red",
+            "snapAt": 0.2
+          },
+          {
+            "from": [
+              0.63,
+              0.4
+            ],
+            "to": [
+              0.76,
+              0.34
+            ],
+            "color": "amber",
+            "snapAt": 0.48
+          }
+        ]
+      },
+      "badge": {
+        "kind": "FICTION",
+        "sublabel": "ALTERNATE TIMELINE",
+        "corner": "top-right"
+      },
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      }
+    },
+    {
+      "shotId": "0.4",
+      "title": "4-Panel Archive Dossier — Sequential Crimson Stamps",
+      "t0": 10.5,
+      "t1": 14,
+      "renderMode": "screen2d",
+      "setId": "set_a_desk",
+      "camera": {
+        "posStart": [
+          0,
+          1.4,
+          2.2
+        ],
+        "posEnd": [
+          0,
+          1.4,
+          2.2
+        ],
+        "targetStart": [
+          0,
+          1,
+          0
+        ],
+        "targetEnd": [
+          0,
+          1,
+          0
+        ],
+        "easing": "linear"
+      },
+      "screenSpec": {
+        "kind": "stamp_quad",
+        "title": "DECLASSIFIED PROGRAM TERMINATION LEDGER",
+        "yearLabel": "1991",
+        "phosphor": "amber",
+        "lines": [
+          "01 // N1-L3 LUNAR ROCKET",
+          "02 // T-15 SUPERCONDUCTING TOKAMAK",
+          "03 // KM CASPIAN EKRANOPLAN",
+          "04 // ENERGIA-BURAN ORBITER"
+        ],
+        "stamps": [
+          {
+            "text": "FAILED",
+            "x": 0.25,
+            "y": 0.35,
+            "atProgress": 0.1,
+            "angleDeg": -12,
+            "color": "red"
+          },
+          {
+            "text": "CANCELLED",
+            "x": 0.75,
+            "y": 0.35,
+            "atProgress": 0.3,
+            "angleDeg": 9,
+            "color": "red"
+          },
+          {
+            "text": "ARCHIVED 1991",
+            "x": 0.25,
+            "y": 0.75,
+            "atProgress": 0.52,
+            "angleDeg": -8,
+            "color": "red"
+          },
+          {
+            "text": "FAILED",
+            "x": 0.75,
+            "y": 0.75,
+            "atProgress": 0.72,
+            "angleDeg": 11,
+            "color": "red"
+          }
+        ]
+      },
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      }
+    },
+    {
+      "shotId": "0.5",
+      "title": "Desk Medium — Live CRT Telemetry Boot + Cards I/II/III",
+      "t0": 14,
+      "t1": 17.5,
+      "renderMode": "scene3d",
+      "setId": "set_a_desk",
+      "setParams": {
+        "era": "1991",
+        "lampOn": true,
+        "lampIntensity": 1.1,
+        "blindsState": "predawn",
+        "monitorType": "crt",
+        "wallPhotoCount": 6,
+        "cardsFlipped": [
+          1,
+          0,
+          0
+        ],
+        "clockHour": 3,
+        "clockMinute": 4,
+        "props": [
+          "rotary_phone",
+          "tea_glass"
+        ]
+      },
+      "camera": {
+        "posStart": [
+          0.15,
+          1.38,
+          2.2
+        ],
+        "posEnd": [
+          0.42,
+          1.28,
+          1.62
+        ],
+        "targetStart": [
+          0.28,
+          1.05,
+          -0.1
+        ],
+        "targetEnd": [
+          0.42,
+          1.04,
+          -0.15
+        ],
+        "fovStart": 40,
+        "fovEnd": 34,
+        "easing": "easeInOut",
+        "fStop": 3.2
+      },
+      "screenSpec": {
+        "kind": "crt_boot",
+        "title": "OKB-1 TELEMETRY BOOT // 1991",
+        "phosphor": "amber",
+        "lines": [
+          "INIT CARRIER... 142.880 MHZ LOCK",
+          "CH-01 BAIKONUR PAD 110 : ACTIVE",
+          "CH-02 T-15 CRYO-RING   : NOMINAL",
+          "CH-03 MIR-2 ORBITAL    : TRACKING",
+          "STATUS: CONTINUITY PROTOCOL ENGAGED"
+        ]
+      },
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      }
+    },
+    {
+      "shotId": "0.6",
+      "title": "Desk Card Slap — Cheat I Dossier Reveal",
+      "t0": 17.5,
+      "t1": 20.5,
+      "renderMode": "scene3d",
+      "setId": "set_a_desk",
+      "setParams": {
+        "era": "1991",
+        "lampOn": true,
+        "lampIntensity": 1.35,
+        "blindsState": "predawn",
+        "monitorType": "crt",
+        "wallPhotoCount": 6,
+        "cardsFlipped": [
+          1,
+          1,
+          0
+        ],
+        "props": [
+          "geiger_counter",
+          "tea_glass"
+        ],
+        "pullbackCaption": "COMPLEX 110 — UNREDACTED"
+      },
+      "camera": {
+        "posStart": [
+          0,
+          1.62,
+          1.45
+        ],
+        "posEnd": [
+          0.08,
+          1.32,
+          1.12
+        ],
+        "targetStart": [
+          0.04,
+          0.85,
+          0.12
+        ],
+        "targetEnd": [
+          0.04,
+          0.84,
+          0.14
+        ],
+        "fovStart": 38,
+        "fovEnd": 33,
+        "easing": "easeOut",
+        "fStop": 2.6
+      },
+      "badge": {
+        "kind": "CHEAT I",
+        "sublabel": "PROPULSION CONTINUITY",
+        "corner": "top-right"
+      },
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "gradeWarmth": 0.14
+    },
+    {
+      "shotId": "0.7",
+      "title": "Dual-Lighting Hallway Split — Rain Night vs Sun Morning",
+      "t0": 20.5,
+      "t1": 24,
+      "renderMode": "split",
+      "setId": "set_d_chamber_hallway",
+      "camera": {
+        "posStart": [
+          0,
+          1.55,
+          3.4
+        ],
+        "posEnd": [
+          0,
+          1.55,
+          2.1
+        ],
+        "targetStart": [
+          0,
+          1.35,
+          -5
+        ],
+        "targetEnd": [
+          0,
+          1.35,
+          -5
+        ],
+        "fovStart": 40,
+        "fovEnd": 38,
+        "easing": "linear"
+      },
+      "splitSpec": {
+        "seamX": 0.5,
+        "pillarWidthPx": 8,
+        "left": {
+          "setId": "set_d_chamber_hallway",
+          "setParams": {
+            "lightingState": "rain_night",
+            "era": "1991"
+          },
+          "camera": {
+            "posStart": [
+              -0.15,
+              1.55,
+              3.4
+            ],
+            "posEnd": [
+              -0.15,
+              1.55,
+              2.1
+            ],
+            "targetStart": [
+              0,
+              1.35,
+              -5
+            ],
+            "targetEnd": [
+              0,
+              1.35,
+              -5
+            ],
+            "fovStart": 40,
+            "fovEnd": 38
+          },
+          "label": "OUR WORLD // 1991"
+        },
+        "right": {
+          "setId": "set_d_chamber_hallway",
+          "setParams": {
+            "lightingState": "sun_morning",
+            "era": "2026"
+          },
+          "camera": {
+            "posStart": [
+              0.15,
+              1.55,
+              3.4
+            ],
+            "posEnd": [
+              0.15,
+              1.55,
+              2.1
+            ],
+            "targetStart": [
+              0,
+              1.35,
+              -5
+            ],
+            "targetEnd": [
+              0,
+              1.35,
+              -5
+            ],
+            "fovStart": 40,
+            "fovEnd": 38
+          },
+          "label": "CONTINUITY // 2026"
+        }
+      },
+      "transitionIn": {
+        "kind": "wipe",
+        "durationFrames": 4
+      }
+    },
+    {
+      "shotId": "0.8",
+      "title": "Deep Orbit — Mir-2 & Mars Horizon Silence Beat",
+      "t0": 24,
+      "t1": 27,
+      "renderMode": "scene3d",
+      "setId": "set_f_deep_orbit",
+      "setParams": {
+        "era": "2026",
+        "haze": 0
+      },
+      "camera": {
+        "posStart": [
+          -1.2,
+          0.65,
+          5.2
+        ],
+        "posEnd": [
+          0.85,
+          0.25,
+          3.85
+        ],
+        "targetStart": [
+          0,
+          -0.15,
+          0
+        ],
+        "targetEnd": [
+          0,
+          -0.1,
+          0
+        ],
+        "fovStart": 38,
+        "fovEnd": 35,
+        "easing": "easeInOut",
+        "fStop": 5.6
+      },
+      "badge": {
+        "kind": "OUR WORLD",
+        "sublabel": "ORBITAL ARCHIVE",
+        "corner": "top-right"
+      },
+      "transitionIn": {
+        "kind": "dip",
+        "durationFrames": 6
+      },
+      "gradeWarmth": -0.12
+    },
+    {
+      "shotId": "0.9",
+      "title": "Baikonur N1 Pad 110 — Pre-Ignition Cryogenic Rumble",
+      "t0": 27,
+      "t1": 30,
+      "absorbSlack": true,
+      "depthPost": true,
+      "renderMode": "scene3d",
+      "setId": "set_b_pad_moon",
+      "setParams": {
+        "era": "1969",
+        "variant": "baikonur_n1",
+        "blindsState": "predawn",
+        "props": [
+          "n1_engine"
+        ]
+      },
+      "camera": {
+        "posStart": [
+          -3.4,
+          2.2,
+          11.5
+        ],
+        "posEnd": [
+          -1.6,
+          3.6,
+          8.2
+        ],
+        "targetStart": [
+          0,
+          3.8,
+          0
+        ],
+        "targetEnd": [
+          0,
+          4.4,
+          0
+        ],
+        "fovStart": 42,
+        "fovEnd": 34,
+        "easing": "easeIn",
+        "fStop": 4
+      },
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      },
+      "gradeWarmth": 0.06
+    }
+  ],
+  "audioCues": [
+    {
+      "cueId": "AMB_ROOM_PREDAWN_01",
+      "bus": "ambience",
+      "tStart": 0,
+      "tEnd": 30,
+      "gainDb": -22,
+      "fadeIn": 0.4,
+      "fadeOut": 0.5
+    },
+    {
+      "cueId": "MUS_ARCHIVAL_DRONE_01",
+      "bus": "music",
+      "tStart": 0.5,
+      "tEnd": 30,
+      "gainDb": -13,
+      "fadeIn": 0.8,
+      "fadeOut": 0.6
+    },
+    {
+      "cueId": "FOLEY_CLOCK_TICK_HEAVY_01",
+      "bus": "foley",
+      "tStart": 0.2,
+      "tEnd": 7,
+      "gainDb": -9,
+      "pan": -0.35,
+      "filter": "muffled_door"
+    },
+    {
+      "cueId": "FOLEY_STAMP_SLAM_01",
+      "bus": "foley",
+      "tStart": 10.85,
+      "tEnd": 13.8,
+      "gainDb": -6,
+      "pan": 0.15
+    },
+    {
+      "cueId": "HARD_CRT_POWERON_01",
+      "bus": "sfx",
+      "tStart": 14,
+      "tEnd": 17.5,
+      "gainDb": -8,
+      "jCutPre": 0.2,
+      "pan": 0.45
+    },
+    {
+      "cueId": "FOLEY_PHOTO_SLAP_DESK_01",
+      "bus": "foley",
+      "tStart": 17.6,
+      "tEnd": 18.4,
+      "gainDb": -4,
+      "pan": 0
+    },
+    {
+      "cueId": "AMB_RAIN_CORRIDOR_L",
+      "bus": "ambience",
+      "tStart": 20.5,
+      "tEnd": 24,
+      "gainDb": -12,
+      "pan": -0.95
+    },
+    {
+      "cueId": "SILENCE_KILL_ORBIT_AWE",
+      "bus": "sfx",
+      "tStart": 24.2,
+      "tEnd": 25.3,
+      "gainDb": 0,
+      "silenceKill": true
+    },
+    {
+      "cueId": "DESIGN_ROCKET_RUMBLE_PRE_01",
+      "bus": "sfx",
+      "tStart": 27,
+      "tEnd": 30,
+      "gainDb": -6,
+      "jCutPre": 0.45,
+      "fadeIn": 0.35,
+      "fadeOut": 0.2
+    }
+  ],
+  "voAudioPath": "vo/_placeholder/seg_00.wav",
+  "voAlignPath": "vo/_placeholder/seg_00_align.json"
+}

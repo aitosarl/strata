@@ -1,0 +1,141 @@
+{
+  "name": "Bande Dessinee Noir",
+  "version": "1.0.0",
+  "seed": 42071,
+  "canvas": {
+    "defaultAspect": "9:16",
+    "fps": 24,
+    "boilFps": 12
+  },
+  "ink": {
+    "color": "#0D0E11",
+    "outlinePrimary": 3.4,
+    "outlineCharacter": 2.9,
+    "outlineDetail": 1.35,
+    "hatchStroke": 1.05,
+    "wobbleAmplitude": 1.45,
+    "wobbleFrequency": 0.16,
+    "nibOvershoot": 2.4,
+    "registrationOffsetPx": 1.1
+  },
+  "shading": {
+    "hardShadowRatio": 0.44,
+    "shadowAngleDeg": -34,
+    "rimLightIntensity": 0.85,
+    "hatchDensity": 1.0,
+    "paperGrainOpacity": 0.14,
+    "vignetteStrength": 0.42
+  },
+  "characters": {
+    "inspector": {
+      "coatBase": "#46505C",
+      "coatShadow": "#262D36",
+      "coatHighlight": "#748292",
+      "hatBase": "#2B2F36",
+      "hatBand": "#9C3B2A",
+      "skinBase": "#DFB89B",
+      "skinShadow": "#AE7F63",
+      "shirtBase": "#DDD7C9",
+      "tieColor": "#872B24"
+    },
+    "courier": {
+      "coatBase": "#5A3D2E",
+      "coatShadow": "#352118",
+      "coatHighlight": "#8C624A",
+      "scarfBase": "#B8352B",
+      "scarfShadow": "#731E18",
+      "skinBase": "#E3BEA2",
+      "skinShadow": "#B48367",
+      "hairColor": "#1A1B20",
+      "bagBase": "#6E5538"
+    },
+    "informant": {
+      "coatBase": "#35403B",
+      "coatShadow": "#1D2421",
+      "coatHighlight": "#596B63",
+      "skinBase": "#D9B69E",
+      "skinShadow": "#A87E66",
+      "glassesGlare": "#F4EFE4",
+      "umbrellaColor": "#232830"
+    }
+  },
+  "lightingPresets": {
+    "amber_sunset": {
+      "label": "Amber Sunset",
+      "skyTop": "#242A3E",
+      "skyMid": "#8C4A32",
+      "skyHorizon": "#E59D4B",
+      "farSilhouette": "#332934",
+      "midArchitecture": "#5A4441",
+      "midShadow": "#2A1F24",
+      "groundBase": "#3C3236",
+      "waterBase": "#4D373B",
+      "washTop": "rgba(232, 138, 56, 0.24)",
+      "washBottom": "rgba(26, 20, 36, 0.42)",
+      "rimColor": "#F6C270",
+      "lampGlow": "#FFB84D",
+      "windowGlow": "#F5B958",
+      "rainTint": "rgba(246, 210, 160, 0.32)"
+    },
+    "navy_night": {
+      "label": "Deep Navy Night",
+      "skyTop": "#0B111E",
+      "skyMid": "#142038",
+      "skyHorizon": "#243754",
+      "farSilhouette": "#101726",
+      "midArchitecture": "#222E42",
+      "midShadow": "#0F1521",
+      "groundBase": "#19202D",
+      "waterBase": "#121C2E",
+      "washTop": "rgba(32, 68, 128, 0.28)",
+      "washBottom": "rgba(6, 10, 20, 0.56)",
+      "rimColor": "#8EB8E5",
+      "lampGlow": "#F2C166",
+      "windowGlow": "#E8A64A",
+      "rainTint": "rgba(176, 206, 238, 0.36)"
+    },
+    "sodium_rain": {
+      "label": "Sodium Rain Alley",
+      "skyTop": "#101318",
+      "skyMid": "#22262C",
+      "skyHorizon": "#453A2E",
+      "farSilhouette": "#181B20",
+      "midArchitecture": "#34373D",
+      "midShadow": "#16181C",
+      "groundBase": "#23252A",
+      "waterBase": "#2C2925",
+      "washTop": "rgba(235, 146, 48, 0.26)",
+      "washBottom": "rgba(12, 14, 18, 0.52)",
+      "rimColor": "#FFAE42",
+      "lampGlow": "#FF9B30",
+      "windowGlow": "#FFBE5C",
+      "rainTint": "rgba(255, 208, 148, 0.38)"
+    },
+    "overcast_slate": {
+      "label": "Overcast Slate",
+      "skyTop": "#4A5663",
+      "skyMid": "#7C8791",
+      "skyHorizon": "#B5BCC0",
+      "farSilhouette": "#475059",
+      "midArchitecture": "#6D7378",
+      "midShadow": "#353B42",
+      "groundBase": "#4B5057",
+      "waterBase": "#58646E",
+      "washTop": "rgba(155, 172, 188, 0.16)",
+      "washBottom": "rgba(32, 39, 48, 0.34)",
+      "rimColor": "#E3E8EC",
+      "lampGlow": "#F0D38C",
+      "windowGlow": "#E5B769",
+      "rainTint": "rgba(220, 228, 235, 0.35)"
+    }
+  },
+  "captions": {
+    "style": "comic_kinetic",
+    "fontFamily": "Antonio, 'Bricolage Grotesque', sans-serif",
+    "textColor": "#F4EFE2",
+    "highlightColor": "#F0A83B",
+    "strokeColor": "#0B0C0F",
+    "boxFill": "#EBD9B2",
+    "boxTextColor": "#121317"
+  }
+}

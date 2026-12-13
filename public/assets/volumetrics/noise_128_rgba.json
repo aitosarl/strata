@@ -1,0 +1,47 @@
+{
+  "size": 128,
+  "channels": 4,
+  "format": "RGBA8_UINT",
+  "byteLength": 8388608,
+  "seed": 19690720,
+  "tileable": true,
+  "channelLayout": {
+    "R": "base_shape (Perlin-Worley macro)",
+    "G": "erosion (multi-octave Worley)",
+    "B": "fine_detail (high-freq Perlin + Worley)",
+    "A": "swirl (domain-warped rotational turbulence)"
+  },
+  "stats": [
+    {
+      "name": "R_baseShape",
+      "min": 38,
+      "max": 214,
+      "mean": 121.66
+    },
+    {
+      "name": "G_erosion",
+      "min": 0,
+      "max": 246,
+      "mean": 115.04
+    },
+    {
+      "name": "B_fineDetail",
+      "min": 8,
+      "max": 245,
+      "mean": 122.32
+    },
+    {
+      "name": "A_swirl",
+      "min": 16,
+      "max": 241,
+      "mean": 127.58
+    }
+  ],
+  "tileabilityMeanBoundaryDelta": {
+    "interiorStepMean": 2.33,
+    "seamXMean": 2.41,
+    "seamYMean": 1.96,
+    "seamZMean": 2
+  },
+  "elapsedMs": 2885.8
+}

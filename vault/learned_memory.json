@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "description": "Persistent verified fix and director rule memory applied automatically before scene/camera generation and during Logic Checker Check 5.",
+  "rules": [
+    {
+      "ruleId": "rule-ground-y0-strict",
+      "scope": "grounding",
+      "styleMode": "any",
+      "sceneType": "any",
+      "condition": "Any actor startPos/endPos or prop placement has Y != 0",
+      "fixAction": "Snap pelvisY=0.84 boot soles and prop root pivots strictly to y = 0.00 with contact shadow disc at y = 0.009.",
+      "sourceBeatOrVideo": "brussels-1894 / beat-1",
+      "verified": true,
+      "createdAt": "2026-12-01T12:00:00Z"
+    },
+    {
+      "ruleId": "rule-caption-2to4-words",
+      "scope": "caption",
+      "styleMode": "any",
+      "sceneType": "any",
+      "condition": "Caption chunk exceeds 4 words or wraps beyond 2 short lines in 9:16 safe zone",
+      "fixAction": "Clamp and split caption chunks deterministically to 2–4 punchy words anchored in the lower safe zone.",
+      "sourceBeatOrVideo": "brussels-1894 / beat-2",
+      "verified": true,
+      "createdAt": "2026-12-01T12:05:00Z"
+    },
+    {
+      "ruleId": "rule-camera-sightline-clear",
+      "scope": "camera",
+      "styleMode": "any",
+      "sceneType": "european_quay",
+      "condition": "Foreground quay bollards or moored skiff cross the camera-to-subject ray below y = 1.15",
+      "fixAction": "Keep establishing camera elevation >= 1.45m and lateral offset clear of foreground pilings at z = 4.65..6.8.",
+      "sourceBeatOrVideo": "brussels-1894 / beat-1",
+      "verified": true,
+      "createdAt": "2026-12-01T12:12:00Z"
+    },
+    {
+      "ruleId": "rule-coral-cel-contrast",
+      "scope": "style",
+      "styleMode": "coral_comic",
+      "sceneType": "any",
+      "condition": "Characters lose silhouette separation against cobalt shadows in coral_comic mode",
+      "fixAction": "Enforce coral-peach #F48C6A stepped Fresnel rim (0.44), cobalt-blue #17325E shadow band, and #0A0A0C 28° ink edges.",
+      "sourceBeatOrVideo": "coral-comic-qc / pass-1",
+      "verified": true,
+      "createdAt": "2026-12-01T12:20:00Z"
+    },
+    {
+      "ruleId": "rule-whip-pan-continuity",
+      "scope": "camera",
+      "styleMode": "any",
+      "sceneType": "metro_overpass",
+      "condition": "Cut between consecutive beats creates jarring camera position jump without whip-pan velocity",
+      "fixAction": "Use Generate Transition (whip-pan or match-cut) with easeOutExpo exit and matched FOV handoff.",
+      "sourceBeatOrVideo": "brussels-1894 / beat-3",
+      "verified": true,
+      "createdAt": "2026-12-01T12:30:00Z"
+    },
+    {
+      "ruleId": "rule-vault-reuse-first",
+      "scope": "scene",
+      "styleMode": "any",
+      "sceneType": "desert_ruins",
+      "condition": "New historical or myth script requests desert temple staging",
+      "fixAction": "Load verified desert_ruins_1177bc manifest from Scene Asset Vault first, then override only lighting/weather/camera beats.",
+      "sourceBeatOrVideo": "bronze-collapse-1177 / beat-1",
+      "verified": true,
+      "createdAt": "2026-12-01T12:40:00Z"
+    }
+  ]
+}

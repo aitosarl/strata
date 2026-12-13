@@ -1,0 +1,634 @@
+=== FILE 1: src/three/chapters/chapterDisposer.ts ===
+import * as THREE from 'three';
+
+/**
+ * UP01: Chapter-Scoped Strict Disposal Manager
+ * Guarantees zero WebGL OOM across 35+ unique procedural scenes by tracking
+ * and cleanly disposing every BufferGeometry, Material, and CanvasTexture.
+ */
+export class ChapterDisposer {
+  private geometries = new Set<THREE.BufferGeometry>();
+  private materials = new Set<THREE.Material>();
+  private textures = new Set<THREE.Texture>();
+
+  track&lt;T extends THREE.Object3D&gt;(obj: T): T {
+    obj.traverse((child) => {
+      const mesh = child as THREE.Mesh;
+      if (mesh.geometry) {
+        this.geometries.add(mesh.geometry);
+      }
+      if (mesh.material) {
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const m of mats) {
+          this.materials.add(m);
+          for (const val of Object.values(m)) {
+            if (val instanceof THREE.Texture) {
+              this.textures.add(val);
+            }
+          }
+        }
+      }
+    });
+    return obj;
+  }
+
+  trackTexture&lt;T extends THREE.Texture&gt;(tex: T): T {
+    this.textures.add(tex);
+    return tex;
+  }
+
+  dispose(root?: THREE.Object3D): void {
+    if (root && root.parent) {
+      root.parent.remove(root);
+    }
+    this.textures.forEach((t) => t.dispose());
+    this.materials.forEach((m) => m.dispose());
+    this.geometries.forEach((g) => g.dispose());
+    this.textures.clear();
+    this.materials.clear();
+    this.geometries.clear();
+  }
+}
+
+/** Deterministic PRNG for frame-exact Playwright rendering */
+export function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** UP02: Baked y=0 radial contact shadow decal (prevents floating low-poly props) */
+export function createContactShadow(
+  radius: number,
+  disposer: ChapterDisposer,
+  opacity = 0.48
+): THREE.Mesh {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d')!;
+  const grad = ctx.createRadialGradient(64, 64, 8, 64, 64, 60);
+  grad.addColorStop(0, `rgba(6, 10, 16, ${opacity})`);
+  grad.addColorStop(0.65, `rgba(6, 10, 16, ${opacity * 0.4})`);
+  grad.addColorStop(1, 'rgba(6, 10, 16, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+
+  const tex = disposer.trackTexture(new THREE.CanvasTexture(canvas));
+  const geo = new THREE.PlaneGeometry(radius * 2, radius * 2);
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    transparent: true,
+    depthWrite: false,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = 0.008;
+  return disposer.track(mesh);
+}
+
+/** Kawalis-spec 1.75m faceless hooded figure (matte charcoal mask, flat-shaded facets) */
+export function createFacelessHoodedFigure(
+  robeHex: number,
+  disposer: ChapterDisposer
+): THREE.Group {
+  const g = new THREE.Group();
+  const robeMat = new THREE.MeshStandardMaterial({
+    color: robeHex,
+    roughness: 0.85,
+    metalness: 0.05,
+    flatShading: true,
+  });
+  const maskMat = new THREE.MeshStandardMaterial({
+    color: 0x16191f,
+    roughness: 0.92,
+    metalness: 0.1,
+    flatShading: true,
+  });
+
+  // Grounded robe body (0.0 -> 1.38m)
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.36, 1.38, 7), robeMat);
+  body.position.y = 0.69;
+  body.castShadow = true;
+  g.add(body);
+
+  // Draped shoulder mantle
+  const mantle = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.38, 0.32, 7), robeMat);
+  mantle.position.y = 1.24;
+  mantle.castShadow = true;
+  g.add(mantle);
+
+  // Matte charcoal faceless mask (zero eyes/nose/mouth)
+  const head = new THREE.Mesh(new THREE.IcosahedronGeometry(0.145, 0), maskMat);
+  head.position.set(0, 1.54, 0.03);
+  g.add(head);
+
+  // Chunky faceted hood shell wrapping back & top of head
+  const hood = new THREE.Mesh(new THREE.ConeGeometry(0.23, 0.38, 6), robeMat);
+  hood.position.set(0, 1.58, -0.04);
+  hood.rotation.x = -0.22;
+  hood.castShadow = true;
+  g.add(hood);
+
+  g.add(createContactShadow(0.45, disposer, 0.55));
+  return disposer.track(g);
+}
+
+=== FILE 2: src/three/chapters/sijilmasa_ch1_scenes.ts ===
+import * as THREE from 'three';
+import {
+  ChapterDisposer,
+  mulberry32,
+  createContactShadow,
+  createFacelessHoodedFigure,
+} from './chapterDisposer';
+
+export interface ChapterSceneHandle {
+  sceneId: string;
+  startSec: number;
+  endSec: number;
+  root: THREE.Group;
+  update: (globalTimeSec: number, camera: THREE.PerspectiveCamera) => void;
+  dispose: () => void;
+}
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * Math.max(0, Math.min(1, t));
+const smooth = (t: number) => {
+  const x = Math.max(0, Math.min(1, t));
+  return x * x * (3 - 2 * x);
+};
+
+/** Procedural Arabic calligraphy CanvasTexture for the 42,000-dinar sakk */
+function createSakkTexture(disposer: ChapterDisposer): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 320;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#EFE1C1';
+  ctx.fillRect(0, 0, 512, 320);
+
+  // Subtle rag-paper fiber grain
+  const rng = mulberry32(951);
+  for (let i = 0; i < 650; i++) {
+    ctx.fillStyle = rng() > 0.5 ? 'rgba(130,96,58,0.08)' : 'rgba(255,250,240,0.12)';
+    ctx.fillRect(rng() * 512, rng() * 320, rng() * 14 + 2, 1.5);
+  }
+
+  // Border frame
+  ctx.strokeStyle = '#4A311D';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(18, 18, 476, 284);
+
+  // Stylized iron-gall Arabic ink script + 42,000 dinar mark
+  ctx.fillStyle = '#2B1B10';
+  ctx.font = 'bold 34px serif';
+  ctx.textAlign = 'center';
+  ctx.direction = 'rtl';
+  ctx.fillText('صك موثّق — سجلماسة', 256, 86);
+  ctx.font = 'bold 46px serif';
+  ctx.fillStyle = '#7A1F14';
+  ctx.fillText('42,000 دينار ذهب', 256, 162);
+  ctx.fillStyle = '#2B1B10';
+  ctx.font = '24px serif';
+  ctx.fillText('أوداغست — 951 م', 256, 224);
+
+  // Ochre notary wax seal circle
+  ctx.beginPath();
+  ctx.arc(92, 236, 30, 0, Math.PI * 2);
+  ctx.fillStyle = '#9E311E';
+  ctx.fill();
+
+  return disposer.trackTexture(new THREE.CanvasTexture(c));
+}
+
+/**
+ * SC01: Awdaghust Saharan Salt & Camel Market (951 CE)
+ * Audio span: 0.00s -> 16.58s
+ */
+export function buildSC01AwdaghustMarket(parentScene: THREE.Scene): ChapterSceneHandle {
+  const disposer = new ChapterDisposer();
+  const root = new THREE.Group();
+  root.name = 'SC01_awdaghust_dust_market';
+  const rng = mulberry32(101);
+
+  // Lighting: Warm amber dust vs. cool slate-blue shadows
+  const key = new THREE.DirectionalLight(0xffb454, 2.4);
+  key.position.set(12, 14, 8);
+  key.castShadow = true;
+  root.add(key);
+  root.add(new THREE.HemisphereLight(0x3a5875, 0x7c5330, 0.75));
+
+  // Ground sand alley
+  const sandMat = new THREE.MeshStandardMaterial({ color: 0xc9965b, roughness: 0.95, flatShading: true });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 60, 16, 20), sandMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  root.add(ground);
+
+  // Mud-brick market stalls & awnings flanking the 1-pt perspective alley
+  const adobeMat = new THREE.MeshStandardMaterial({ color: 0xb67a48, roughness: 0.9, flatShading: true });
+  const clothColors = [0x9e3e28, 0x2a4559, 0xd49a42];
+  for (let side of [-1, 1]) {
+    for (let z = -22; z <= 6; z += 5.5) {
+      const tower = new THREE.Mesh(
+        new THREE.BoxGeometry(3.4, 3.2 + rng() * 2.4, 4.2),
+        adobeMat
+      );
+      tower.position.set(side * 4.8, tower.geometry.parameters.height / 2, z);
+      tower.castShadow = true;
+      root.add(tower);
+
+      const awningMat = new THREE.MeshStandardMaterial({
+        color: clothColors[Math.floor(rng() * clothColors.length)],
+        roughness: 0.85,
+        flatShading: true,
+      });
+      const awning = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.12, 3.8), awningMat);
+      awning.position.set(side * 2.4, 2.6, z);
+      awning.rotation.z = side * 0.28;
+      root.add(awning);
+
+      // Stacked salt sacks in FG/MG
+      const sackMat = new THREE.MeshStandardMaterial({ color: 0xd9cdb8, roughness: 0.95, flatShading: true });
+      const sack = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 0), sackMat);
+      sack.scale.set(1.2, 0.85, 1.0);
+      sack.position.set(side * 2.1, 0.34, z + 0.8);
+      root.add(sack);
+      root.add(createContactShadow(0.55, disposer, 0.42).translateX(side * 2.1).translateZ(z + 0.8));
+    }
+  }
+
+  // Back-facing low-poly Ibn Hawqal walking forward down the alley
+  const traveler = createFacelessHoodedFigure(0x8e3b24, disposer);
+  traveler.position.set(0.35, 0, 2.5);
+  traveler.rotation.y = Math.PI;
+  root.add(traveler);
+
+  disposer.track(root);
+  parentScene.add(root);
+
+  return {
+    sceneId: 'SC01_awdaghust_dust_market',
+    startSec: 0.0,
+    endSec: 16.58,
+    root,
+    update(t, camera) {
+      const p = smooth((t - 0.0) / 16.58);
+      camera.fov = 44; // ~28mm 16:9 equivalent, clamped <= 52 deg
+      camera.updateProjectionMatrix();
+      traveler.position.z = lerp(2.5, -5.5, p);
+      traveler.position.y = Math.abs(Math.sin(t * 4.2)) * 0.04;
+      camera.position.set(lerp(-0.4, 0.1, p), lerp(2.6, 1.55, p), lerp(7.2, -1.2, p));
+      camera.lookAt(0.2, 1.4, traveler.position.z - 4.0);
+    },
+    dispose() {
+      disposer.dispose(root);
+    },
+  };
+}
+
+/**
+ * SC02: Merchant's Sleeve & The 42,000-Dinar Sakk
+ * Audio span: 16.58s -> 39.96s
+ */
+export function buildSC02SleeveSakkMacro(parentScene: THREE.Scene): ChapterSceneHandle {
+  const disposer = new ChapterDisposer();
+  const root = new THREE.Group();
+  root.name = 'SC02_sleeve_sakk_macro';
+
+  const rim = new THREE.SpotLight(0xffcf70, 5.5, 12, Math.PI / 5, 0.4);
+  rim.position.set(-2.2, 2.8, 1.6);
+  root.add(rim);
+  root.add(new THREE.AmbientLight(0x1b2738, 0.6));
+
+  // Dark tabletop plinth
+  const table = new THREE.Mesh(
+    new THREE.BoxGeometry(6, 0.2, 4),
+    new THREE.MeshStandardMaterial({ color: 0x1c1714, roughness: 0.9, flatShading: true })
+  );
+  table.position.y = -0.1;
+  root.add(table);
+
+  // Faceted linen sleeve cuff in foreground-left
+  const sleeve = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.42, 0.55, 1.4, 7),
+    new THREE.MeshStandardMaterial({ color: 0x9c4829, roughness: 0.9, flatShading: true })
+  );
+  sleeve.rotation.z = Math.PI / 2.2;
+  sleeve.position.set(-1.15, 0.38, 0.45);
+  root.add(sleeve);
+
+  // Two-panel hinged parchment sakk that unfolds smoothly during the beat
+  const sakkTex = createSakkTexture(disposer);
+  const sakkMat = new THREE.MeshStandardMaterial({
+    map: sakkTex,
+    roughness: 0.85,
+    emissive: 0x2b1e08,
+    emissiveIntensity: 0.35,
+    side: THREE.DoubleSide,
+  });
+
+  const leftHalf = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.65), sakkMat);
+  leftHalf.position.set(-0.475, 0.24, 0);
+  leftHalf.rotation.x = -Math.PI / 2.6;
+  root.add(leftHalf);
+
+  const hinge = new THREE.Group();
+  hinge.position.set(0, 0.24, 0);
+  hinge.rotation.x = -Math.PI / 2.6;
+  const rightHalf = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.65), sakkMat);
+  rightHalf.position.x = 0.475;
+  hinge.add(rightHalf);
+  root.add(hinge);
+
+  disposer.track(root);
+  parentScene.add(root);
+
+  return {
+    sceneId: 'SC02_sleeve_sakk_macro',
+    startSec: 16.58,
+    endSec: 39.96,
+    root,
+    update(t, camera) {
+      const p = smooth((t - 16.58) / (39.96 - 16.58));
+      camera.fov = 24; // 85mm macro telephoto feel
+      camera.updateProjectionMatrix();
+      hinge.rotation.y = lerp(-Math.PI * 0.85, -0.05, smooth(p * 1.4));
+      camera.position.set(lerp(0.25, 0.0, p), lerp(2.1, 1.35, p), lerp(3.4, 2.05, p));
+      camera.lookAt(0, 0.22, 0);
+    },
+    dispose() {
+      disposer.dispose(root);
+    },
+  };
+}
+
+/**
+ * SC03: 180kg Pure Gold vs. 4-Gram Paper Diorama
+ * Audio span: 39.96s -> 55.20s
+ */
+export function buildSC03GoldScaleDiorama(parentScene: THREE.Scene): ChapterSceneHandle {
+  const disposer = new ChapterDisposer();
+  const root = new THREE.Group();
+  root.name = 'SC03_gold_weight_scale_diorama';
+  const rng = mulberry32(303);
+
+  const spot = new THREE.SpotLight(0xffd26a, 8.0, 22, Math.PI / 4, 0.35);
+  spot.position.set(2.5, 7.5, 4.0);
+  root.add(spot);
+  root.add(new THREE.AmbientLight(0x131d2b, 0.55));
+
+  // Obsidian studio plinth
+  const plinth = new THREE.Mesh(
+    new THREE.CylinderGeometry(4.2, 4.5, 0.3, 12),
+    new THREE.MeshStandardMaterial({ color: 0x0f1620, roughness: 0.85, flatShading: true })
+  );
+  plinth.position.y = -0.15;
+  root.add(plinth);
+
+  // Brass balance scale post (LatheGeometry)
+  const brassMat = new THREE.MeshStandardMaterial({
+    color: 0xd9a441,
+    roughness: 0.32,
+    metalness: 0.82,
+    flatShading: true,
+  });
+  const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.28, 3.2, 8), brassMat);
+  pillar.position.y = 1.6;
+  root.add(pillar);
+  root.add(createContactShadow(1.1, disposer, 0.6));
+
+  // Tilting scale beam
+  const beamGroup = new THREE.Group();
+  beamGroup.position.y = 3.1;
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.12, 0.14), brassMat);
+  beamGroup.add(beam);
+
+  // Left pan: glowing 4-gram parchment slip
+  const leftPan = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.55, 0.12, 8), brassMat);
+  leftPan.position.set(-1.7, -1.25, 0);
+  beamGroup.add(leftPan);
+  const paperSlip = new THREE.Mesh(
+    new THREE.BoxGeometry(0.55, 0.02, 0.38),
+    new THREE.MeshStandardMaterial({ color: 0xfff3d4, emissive: 0xffd46b, emissiveIntensity: 0.7 })
+  );
+  paperSlip.position.set(-1.7, -1.16, 0);
+  beamGroup.add(paperSlip);
+
+  // Right pan: InstancedMesh mound of 1,200 faceted 4.25g gold dinars
+  const rightPan = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.7, 0.14, 8), brassMat);
+  rightPan.position.set(1.7, -1.25, 0);
+  beamGroup.add(rightPan);
+
+  const coinGeo = new THREE.CylinderGeometry(0.075, 0.075, 0.022, 6);
+  const coinMat = new THREE.MeshStandardMaterial({
+    color: 0xffcf40,
+    metalness: 0.9,
+    roughness: 0.22,
+    flatShading: true,
+  });
+  const count = 1200;
+  const coins = new THREE.InstancedMesh(coinGeo, coinMat, count);
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < count; i++) {
+    const r = Math.pow(rng(), 0.6) * 0.82;
+    const theta = rng() * Math.PI * 2;
+    const h = (1 - r / 0.9) * 0.75 * rng();
+    dummy.position.set(1.7 + Math.cos(theta) * r, -1.16 + h, Math.sin(theta) * r);
+    dummy.rotation.set(rng() * 0.6, rng() * Math.PI, rng() * 0.6);
+    dummy.updateMatrix();
+    coins.setMatrixAt(i, dummy.matrix);
+  }
+  beamGroup.add(coins);
+  root.add(beamGroup);
+
+  disposer.track(root);
+  parentScene.add(root);
+
+  return {
+    sceneId: 'SC03_gold_weight_scale_diorama',
+    startSec: 39.96,
+    endSec: 55.2,
+    root,
+    update(t, camera) {
+      const p = smooth((t - 39.96) / (55.2 - 39.96));
+      camera.fov = 34; // ~50mm normal lens
+      camera.updateProjectionMatrix();
+      // Scale tips dramatically toward the tiny glowing paper
+      beamGroup.rotation.z = lerp(-0.18, 0.24, smooth(p * 1.15));
+      const angle = lerp(-0.35, 0.28, p);
+      const dist = lerp(6.8, 5.2, p);
+      camera.position.set(Math.sin(angle) * dist, lerp(3.4, 2.5, p), Math.cos(angle) * dist);
+      camera.lookAt(0, 1.7, 0);
+    },
+    dispose() {
+      disposer.dispose(root);
+    },
+  };
+}
+
+/**
+ * SC04: Baghdad Scholars' Courtyard (Disbelief)
+ * Audio span: 55.20s -> 78.05s
+ */
+export function buildSC04BaghdadCourtyard(parentScene: THREE.Scene): ChapterSceneHandle {
+  const disposer = new ChapterDisposer();
+  const root = new THREE.Group();
+  root.name = 'SC04_baghdad_skeptics_courtyard';
+
+  // Cool turquoise-indigo night courtyard punched by warm oil-lamp core
+  root.add(new THREE.HemisphereLight(0x284b68, 0x111924, 0.9));
+  const lamp = new THREE.PointLight(0xff9f40, 4.5, 10);
+  lamp.position.set(0, 1.35, 0);
+  root.add(lamp);
+
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 20),
+    new THREE.MeshStandardMaterial({ color: 0x263442, roughness: 0.85, flatShading: true })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  root.add(floor);
+
+  // Foreground repeating Abbasid columns for lateral parallax
+  const colMat = new THREE.MeshStandardMaterial({ color: 0x3b4d5e, roughness: 0.85, flatShading: true });
+  for (let x = -6; x <= 6; x += 3.0) {
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 4.4, 7), colMat);
+    col.position.set(x, 2.2, 3.6);
+    root.add(col);
+  }
+
+  // Three faceless hooded Baghdad scholars around Ibn Hawqal's ledger table
+  const table = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.95, 0.85, 0.72, 8),
+    new THREE.MeshStandardMaterial({ color: 0x5c3c24, roughness: 0.85, flatShading: true })
+  );
+  table.position.y = 0.36;
+  root.add(table);
+
+  const positions: [number, number, number][] = [
+    [-1.4, 0, -0.3],
+    [0.0, 0, -1.5],
+    [1.45, 0, -0.2],
+  ];
+  positions.forEach(([x, y, z], idx) => {
+    const fig = createFacelessHoodedFigure(idx === 1 ? 0x2d4a5e : 0x4b3b52, disposer);
+    fig.position.set(x, y, z);
+    fig.lookAt(0, 0, 0);
+    root.add(fig);
+  });
+
+  disposer.track(root);
+  parentScene.add(root);
+
+  return {
+    sceneId: 'SC04_baghdad_skeptics_courtyard',
+    startSec: 55.2,
+    endSec: 78.05,
+    root,
+    update(t, camera) {
+      const p = smooth((t - 55.2) / (78.05 - 55.2));
+      camera.fov = 38;
+      camera.updateProjectionMatrix();
+      lamp.intensity = 4.2 + Math.sin(t * 7.5) * 0.45;
+      camera.position.set(lerp(-3.8, 3.8, p), 1.7, 5.8);
+      camera.lookAt(0, 1.15, -0.4);
+    },
+    dispose() {
+      disposer.dispose(root);
+    },
+  };
+}
+
+/**
+ * SC05: 1,600km Lawless Sahara 3D Relief Map
+ * Audio span: 78.05s -> 119.60s
+ */
+export function buildSC05SaharaReliefMap(parentScene: THREE.Scene): ChapterSceneHandle {
+  const disposer = new ChapterDisposer();
+  const root = new THREE.Group();
+  root.name = 'SC05_sahara_1600km_relief_map';
+  const rng = mulberry32(505);
+
+  const dir = new THREE.DirectionalLight(0xffbd66, 1.8);
+  dir.position.set(-8, 12, 6);
+  root.add(dir);
+  root.add(new THREE.AmbientLight(0x162436, 0.85));
+
+  // Displaced faceted Saharan relief terrain
+  const terrainGeo = new THREE.PlaneGeometry(26, 36, 28, 36);
+  const pos = terrainGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const dune = Math.sin(x * 0.45) * Math.cos(y * 0.35) * 0.55 + rng() * 0.25;
+    pos.setZ(i, dune);
+  }
+  terrainGeo.computeVertexNormals();
+  const terrain = new THREE.Mesh(
+    terrainGeo,
+    new THREE.MeshStandardMaterial({ color: 0x223042, roughness: 0.9, flatShading: true })
+  );
+  terrain.rotation.x = -Math.PI / 2;
+  root.add(terrain);
+
+  // Glowing 1,600km golden route TubeGeometry (Awdaghust -> Taghaza -> Sijilmasa)
+  const routeCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-4.5, 0.55, 11.0),
+    new THREE.Vector3(-1.2, 0.65, 3.5),
+    new THREE.Vector3(1.8, 0.6, -4.0),
+    new THREE.Vector3(3.6, 0.7, -11.0),
+  ]);
+  const routeMesh = new THREE.Mesh(
+    new THREE.TubeGeometry(routeCurve, 48, 0.14, 6, false),
+    new THREE.MeshStandardMaterial({
+      color: 0xffd43b,
+      emissive: 0xffae1a,
+      emissiveIntensity: 1.35,
+      flatShading: true,
+    })
+  );
+  root.add(routeMesh);
+
+  // Glowing city beacon pins
+  const pinMat = new THREE.MeshStandardMaterial({ color: 0xffe066, emissive: 0xffb300, emissiveIntensity: 1.5 });
+  for (const pt of [routeCurve.getPoint(0), routeCurve.getPoint(1)]) {
+    const pin = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), pinMat);
+    pin.position.copy(pt).add(new THREE.Vector3(0, 0.65, 0));
+    root.add(pin);
+  }
+
+  disposer.track(root);
+  parentScene.add(root);
+
+  return {
+    sceneId: 'SC05_sahara_1600km_relief_map',
+    startSec: 78.05,
+    endSec: 119.6,
+    root,
+    update(t, camera) {
+      const p = smooth((t - 78.05) / (119.6 - 78.05));
+      camera.fov = 46; // wide aerial clamped <= 52 deg
+      camera.updateProjectionMatrix();
+      const targetPt = routeCurve.getPoint(p);
+      camera.position.set(targetPt.x - 4.5, lerp(11.5, 4.8, p), targetPt.z + 8.5);
+      camera.lookAt(targetPt.x, 0.4, targetPt.z - 1.5);
+    },
+    dispose() {
+      disposer.dispose(root);
+    },
+  };
+}
+
+/** Chapter 1 Orchestrator (00:00.00 -> 01:59.60) */
+export const CHAPTER_1_BUILDERS = [
+  buildSC01AwdaghustMarket,
+  buildSC02SleeveSakkMacro,
+  buildSC03GoldScaleDiorama,
+  buildSC04BaghdadCourtyard,
+  buildSC05SaharaReliefMap,
+];

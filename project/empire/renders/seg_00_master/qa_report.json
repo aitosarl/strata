@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "mode": "master",
+  "engine": "playwright",
+  "segmentId": "seg_00",
+  "videoPath": "/app/applet/project/empire/renders/seg_00_master/seg_00_final.mp4",
+  "contactSheetPath": "/app/applet/project/empire/renders/seg_00_master/contact_sheet.png",
+  "resolution": "1920x1080",
+  "fps": 24,
+  "frameCount": 720,
+  "videoDurationSec": 30.0027,
+  "audioDurationSec": 30.0027,
+  "avParityDiffSec": 0,
+  "motion": {
+    "medianDelta": 0.4501,
+    "stillPercent": 0,
+    "maxStillStretchSec": 0,
+    "blackFrameCount": 0,
+    "flashSpikeCount": 0
+  },
+  "loudness": {
+    "integratedLufs": -13.63,
+    "truePeakDbtp": -1.46
+  },
+  "failures": []
+}

@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "passed": true,
+  "engine": "playwright",
+  "filmId": "empire_never_fell",
+  "mode": "master",
+  "masterVideoPath": "/app/applet/project/empire/final/empire_never_fell_master_1080p.mp4",
+  "resolution": "1920x1080",
+  "videoDurationSec": 30.0027,
+  "audioDurationSec": 30.0027,
+  "avParityDiffSec": 0,
+  "segments": [
+    {
+      "segmentId": "seg_00",
+      "mode": "master",
+      "vo": {
+        "ok": true,
+        "segmentId": "seg_00",
+        "voSource": "deterministic_placeholder",
+        "voAudioPath": "vo/_placeholder/seg_00.wav",
+        "wordCount": 60,
+        "captionCount": 5,
+        "slackAdjustments": 0,
+        "lockedDurationSec": 30,
+        "outLocked": "/app/applet/project/empire/renders/seg_00_master/seg_00_locked.json",
+        "outSrt": "/app/applet/project/empire/renders/seg_00_master/seg_00.srt",
+        "outVtt": "/app/applet/project/empire/renders/seg_00_master/seg_00.vtt"
+      },
+      "render": {
+        "ok": true,
+        "segmentId": "seg_00",
+        "engine": "playwright",
+        "renderedNow": 0,
+        "skippedResume": 720,
+        "totalScheduledFrames": 720,
+        "pageRecycles": 0
+      },
+      "compose": {
+        "ok": true,
+        "outVideo": "/app/applet/project/empire/renders/seg_00_master/seg_00_video.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "expectedDuration": 30,
+        "actualDuration": 30.003,
+        "driftSec": 0.003
+      },
+      "mix": {
+        "ok": true,
+        "outAudio": "/app/applet/project/empire/renders/seg_00_master/seg_00_audio.wav",
+        "integratedLufs": -13.6,
+        "truePeakDbtp": -1.48,
+        "silenceKillWindows": 0,
+        "synthesizedStemCount": 8,
+        "mux": {
+          "outFinal": "/app/applet/project/empire/renders/seg_00_master/seg_00_final.mp4",
+          "videoDurationSec": 30.0027,
+          "audioDurationSec": 30.0027,
+          "avParityDiffSec": 0
+        }
+      },
+      "qa": {
+        "passed": true,
+        "mode": "master",
+        "engine": "playwright",
+        "segmentId": "seg_00",
+        "videoPath": "/app/applet/project/empire/renders/seg_00_master/seg_00_final.mp4",
+        "contactSheetPath": "/app/applet/project/empire/renders/seg_00_master/contact_sheet.png",
+        "resolution": "1920x1080",
+        "fps": 24,
+        "frameCount": 720,
+        "videoDurationSec": 30.0027,
+        "audioDurationSec": 30.0027,
+        "avParityDiffSec": 0,
+        "motion": {
+          "medianDelta": 0.4501,
+          "stillPercent": 0,
+          "maxStillStretchSec": 0,
+          "blackFrameCount": 0,
+          "flashSpikeCount": 0
+        },
+        "loudness": {
+          "integratedLufs": -13.63,
+          "truePeakDbtp": -1.46
+        },
+        "failures": []
+      }
+    }
+  ]
+}

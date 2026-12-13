@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        window.addEventListener(
+          'error',
+          function (e) {
+            var filename = e && typeof e.filename === 'string' ? e.filename : '';
+            var stack = e && e.error && typeof e.error.stack === 'string' ? e.error.stack : '';
+            if (
+              filename.indexOf('chrome-extension://') === 0 ||
+              stack.indexOf('chrome-extension://') !== -1
+            ) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            var reason = e && e.reason;
+            var stack = reason && typeof reason.stack === 'string' ? reason.stack : '';
+            if (stack.indexOf('chrome-extension://') !== -1) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>Encre 3D — Code-Only Cel-Shaded 3D Storytelling Engine</title>
+    <meta
+      name="description"
+      content="100% deterministic, code-only Three.js cel-shaded 3D animated storytelling studio with crisp ink outlines, grounded staging, beat-driven camera choreography, and 2-4 word micro-captions."
+    />
+    <meta property="og:title" content="Encre 3D — Code-Only Cel-Shaded 3D Storytelling Engine" />
+    <meta
+      property="og:description"
+      content="100% deterministic, code-only Three.js cel-shaded 3D animated storytelling studio."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#111317] text-[#F1EFEA] antialiased selection:bg-[#D95D2B]/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

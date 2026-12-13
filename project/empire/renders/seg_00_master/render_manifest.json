@@ -1,0 +1,150 @@
+{
+  "segmentId": "seg_00",
+  "engine": "playwright",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "totalScheduledFrames": 720,
+  "renderedNow": 0,
+  "skippedResume": 720,
+  "changedShotsWiped": [],
+  "pageRecycles": 0,
+  "inspectMode": false,
+  "shots": [
+    {
+      "shotId": "0.1",
+      "title": "Predawn Archival Desk Establishing (03:00)",
+      "t0": 0,
+      "t1": 4,
+      "startFrame": 0,
+      "frameCount": 96,
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.2",
+      "title": "Close Push on 03:00 Clock & Archival Lamp",
+      "t0": 4,
+      "t1": 7,
+      "startFrame": 96,
+      "frameCount": 72,
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.3",
+      "title": "World Map Telemetry — Baikonur Site 110 Pin",
+      "t0": 7,
+      "t1": 10.5,
+      "startFrame": 168,
+      "frameCount": 84,
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "FICTION"
+    },
+    {
+      "shotId": "0.4",
+      "title": "4-Panel Archive Dossier — Sequential Crimson Stamps",
+      "t0": 10.5,
+      "t1": 14,
+      "startFrame": 252,
+      "frameCount": 84,
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.5",
+      "title": "Desk Medium — Live CRT Telemetry Boot + Cards I/II/III",
+      "t0": 14,
+      "t1": 17.5,
+      "startFrame": 336,
+      "frameCount": 84,
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.6",
+      "title": "Desk Card Slap — Cheat I Dossier Reveal",
+      "t0": 17.5,
+      "t1": 20.5,
+      "startFrame": 420,
+      "frameCount": 72,
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "CHEAT I"
+    },
+    {
+      "shotId": "0.7",
+      "title": "Crimson Thread Pulling Taut into Baikonur Night Photo",
+      "t0": 20.5,
+      "t1": 23.5,
+      "startFrame": 492,
+      "frameCount": 72,
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.8",
+      "title": "Baikonur Perimeter Fence — Pad Floodlights in Mist",
+      "t0": 23.5,
+      "t1": 26.791666666666668,
+      "startFrame": 564,
+      "frameCount": 79,
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "OUR WORLD"
+    },
+    {
+      "shotId": "0.9",
+      "title": "Baikonur Pad 110 — Full-Height N1-L3 Held Wide in Haze",
+      "t0": 26.791666666666668,
+      "t1": 30,
+      "startFrame": 643,
+      "frameCount": 77,
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      },
+      "depthPost": true,
+      "allowFreeze": false,
+      "badge": "NONE"
+    }
+  ]
+}

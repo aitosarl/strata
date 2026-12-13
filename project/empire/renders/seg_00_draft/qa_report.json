@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "segmentId": "seg_00",
+  "videoPath": "/app/applet/project/empire/renders/seg_00_draft/seg_00_final.mp4",
+  "contactSheetPath": "/app/applet/project/empire/renders/seg_00_draft/contact_sheet.png",
+  "resolution": "640x360",
+  "fps": 12,
+  "frameCount": 360,
+  "videoDurationSec": 30,
+  "audioDurationSec": 30,
+  "avParityDiffSec": 0,
+  "motion": {
+    "medianDelta": 1.1814,
+    "stillPercent": 3.34,
+    "maxStillStretchSec": 0.25,
+    "blackFrameCount": 0,
+    "flashSpikeCount": 0
+  },
+  "loudness": {
+    "integratedLufs": -13.64,
+    "truePeakDbtp": -1.45
+  },
+  "failures": []
+}

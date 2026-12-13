@@ -1,0 +1,150 @@
+{
+  "segmentId": "seg_00",
+  "engine": "deterministic-raster",
+  "width": 640,
+  "height": 360,
+  "fps": 12,
+  "totalScheduledFrames": 360,
+  "renderedNow": 0,
+  "skippedResume": 360,
+  "changedShotsWiped": [],
+  "pageRecycles": 0,
+  "inspectMode": false,
+  "shots": [
+    {
+      "shotId": "0.1",
+      "title": "Predawn Archival Desk Establishing (03:00)",
+      "t0": 0,
+      "t1": 4,
+      "startFrame": 0,
+      "frameCount": 48,
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.2",
+      "title": "Close Push on 03:00 Clock & Rotary Phone",
+      "t0": 4,
+      "t1": 7,
+      "startFrame": 48,
+      "frameCount": 36,
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.3",
+      "title": "World Map Telemetry — Baikonur Site 110 Pin",
+      "t0": 7,
+      "t1": 10.5,
+      "startFrame": 84,
+      "frameCount": 42,
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "FICTION"
+    },
+    {
+      "shotId": "0.4",
+      "title": "4-Panel Archive Dossier — Sequential Crimson Stamps",
+      "t0": 10.5,
+      "t1": 14,
+      "startFrame": 126,
+      "frameCount": 42,
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.5",
+      "title": "Desk Medium — Live CRT Telemetry Boot + Cards I/II/III",
+      "t0": 14,
+      "t1": 17.5,
+      "startFrame": 168,
+      "frameCount": 42,
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.6",
+      "title": "Desk Card Slap — Cheat I Dossier Reveal",
+      "t0": 17.5,
+      "t1": 20.5,
+      "startFrame": 210,
+      "frameCount": 36,
+      "transitionIn": {
+        "kind": "hard",
+        "durationFrames": 0
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "CHEAT I"
+    },
+    {
+      "shotId": "0.7",
+      "title": "Dual-Lighting Hallway Split — Rain Night vs Sun Morning",
+      "t0": 20.5,
+      "t1": 24,
+      "startFrame": 246,
+      "frameCount": 42,
+      "transitionIn": {
+        "kind": "wipe",
+        "durationFrames": 4
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "NONE"
+    },
+    {
+      "shotId": "0.8",
+      "title": "Deep Orbit — Mir-2 & Mars Horizon Silence Beat",
+      "t0": 24,
+      "t1": 27,
+      "startFrame": 288,
+      "frameCount": 36,
+      "transitionIn": {
+        "kind": "dip",
+        "durationFrames": 6
+      },
+      "depthPost": false,
+      "allowFreeze": false,
+      "badge": "OUR WORLD"
+    },
+    {
+      "shotId": "0.9",
+      "title": "Baikonur N1 Pad 110 — Pre-Ignition Cryogenic Rumble",
+      "t0": 27,
+      "t1": 30,
+      "startFrame": 324,
+      "frameCount": 36,
+      "transitionIn": {
+        "kind": "dissolve",
+        "durationFrames": 4
+      },
+      "depthPost": true,
+      "allowFreeze": false,
+      "badge": "NONE"
+    }
+  ]
+}

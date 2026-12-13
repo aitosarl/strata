@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "resolution": "270x480",
+  "renderer": "Headless Chromium WebGL2 (SwiftShader software GL)",
+  "samplesPerCase": 2,
+  "timings": [
+    {
+      "id": "0_baseline",
+      "label": "Baseline (All OFF)",
+      "meanMs": 115.7,
+      "minMs": 115.2,
+      "maxMs": 116.1,
+      "deltaOverBaselineMs": 0
+    },
+    {
+      "id": "1_depth_alpha",
+      "label": "1. Depth in Alpha (float RT)",
+      "meanMs": 121.9,
+      "minMs": 120.8,
+      "maxMs": 122.9,
+      "deltaOverBaselineMs": 6.2
+    },
+    {
+      "id": "2_volumetric_proc",
+      "label": "2. Volumetric Layer Pass (64 steps, procedural)",
+      "meanMs": 9996.6,
+      "minMs": 9683.3,
+      "maxMs": 10309.9,
+      "deltaOverBaselineMs": 9880.9
+    },
+    {
+      "id": "3_helical",
+      "label": "3. Helical Wound Noise Column (64 steps)",
+      "meanMs": 3479.6,
+      "minMs": 3387.8,
+      "maxMs": 3571.5,
+      "deltaOverBaselineMs": 3363.9
+    },
+    {
+      "id": "4_noise_128",
+      "label": "4. 128^3 4-Ch Noise Volume Asset (64 steps)",
+      "meanMs": 11241.3,
+      "minMs": 11142.8,
+      "maxMs": 11339.9,
+      "deltaOverBaselineMs": 11125.6
+    },
+    {
+      "id": "5_god_rays",
+      "label": "5. In-Volume God Rays (5-tap geom shadow)",
+      "meanMs": 11787.1,
+      "minMs": 11657,
+      "maxMs": 11917.3,
+      "deltaOverBaselineMs": 11671.4
+    },
+    {
+      "id": "6a_subframe_4x",
+      "label": "6a. Sub-Frame Accumulation (4x Halton, 24fps)",
+      "meanMs": 483.9,
+      "minMs": 472.5,
+      "maxMs": 495.4,
+      "deltaOverBaselineMs": 368.2
+    },
+    {
+      "id": "6b_subframe_8x",
+      "label": "6b. Sub-Frame Accumulation (8x Halton, 24fps)",
+      "meanMs": 968.9,
+      "minMs": 942.6,
+      "maxMs": 995.2,
+      "deltaOverBaselineMs": 853.2
+    },
+    {
+      "id": "7_streaks",
+      "label": "7. Streak Particles (900 inst, >=1px, depth)",
+      "meanMs": 130.4,
+      "minMs": 128.3,
+      "maxMs": 132.4,
+      "deltaOverBaselineMs": 14.7
+    },
+    {
+      "id": "8_unified_wind",
+      "label": "8. Unified Wind (Vol + Streaks + Foliage/Cloth)",
+      "meanMs": 11887.9,
+      "minMs": 11520,
+      "maxMs": 12255.8,
+      "deltaOverBaselineMs": 11772.2
+    },
+    {
+      "id": "all_combined_1x",
+      "label": "ALL 8 COMBINED (1x, 64 steps, 270x480)",
+      "meanMs": 3539.4,
+      "minMs": 3527.5,
+      "maxMs": 3551.3,
+      "deltaOverBaselineMs": 3423.7
+    },
+    {
+      "id": "all_combined_4x",
+      "label": "ALL 8 COMBINED (4x Halton, 64 steps, 270x480)",
+      "meanMs": 13701.4,
+      "minMs": 13656.3,
+      "maxMs": 13746.5,
+      "deltaOverBaselineMs": 13585.7
+    }
+  ],
+  "rawCombinedPath": "/app/applet/test_outputs/volumetrics/combined_test_270x480.png",
+  "comparePath": "/app/applet/test_outputs/volumetrics/combined_test_270x480_compare.png",
+  "errors": []
+}

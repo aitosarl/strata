@@ -1,0 +1,1248 @@
+{
+  "project": {
+    "title": "سر سجلماسة: الورقة التي ساوت 180 كيلوغراماً من الذهب (Long-Form)",
+    "aspect_ratio": "16:9",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 30,
+    "audio_master_file": "sijilmasa_full_vo.mp3",
+    "audio_duration_sec": 934.26,
+    "total_frames": 28028,
+    "unique_bespoke_scenes": 35,
+    "scene_repetition_policy": "STRICT ZERO BACK-TO-BACK REUSE — 35 completely distinct micro-environments across 7 chapters"
+  },
+  "engine_capacity_and_upgrades": {
+    "target_engine": "strata-3d / Encre 3D (React + Three.js + Playwright raw RGBA -> FFmpeg yuv420p10le)",
+    "calculated_ceiling": {
+      "max_unique_scenes_per_episode": "35 to 45 unique procedural scenes (safe with chapter-level .dispose())",
+      "frame_count_15m34s_30fps": 28028,
+      "recommended_mesh_budget_per_scene": "20-35 procedural geometries (Extrude/Lathe/Tube + CanvasTexture) to keep Chromium render under ~60-90ms/frame",
+      "estimated_local_render_time": "~28-42 minutes total across 4 chunked Playwright workers (7 chapters rendered independently, then FFmpeg concat)"
+    },
+    "incremental_high_end_upgrades": [
+      {
+        "upgrade_id": "UP01",
+        "name": "Chapter-Scoped Strict Disposal Manager",
+        "impact": "Guarantees zero WebGL OOM across 35 unique scenes by disposing geometries, CanvasTextures, and RenderTargets at every chapter boundary."
+      },
+      {
+        "upgrade_id": "UP02",
+        "name": "Baked Contact-Shadow Decals + Tuned Shadow Frustum",
+        "impact": "Eliminates floating low-poly props by pairing tight directional shadow maps with soft radial contact shadow decals at y=0."
+      },
+      {
+        "upgrade_id": "UP03",
+        "name": "Bruce Block Per-Chapter Color-Script LUT Automation",
+        "impact": "Drives moodGradeStack.ts automatically across the 7 chapters (warm amber -> harsh bleached glare -> crimson torch night -> morning gold)."
+      },
+      {
+        "upgrade_id": "UP04",
+        "name": "5-Stem Cinema SFX Mix Bus (Web Audio + Offline FFmpeg Mix)",
+        "impact": "Separates VO (-16 LUFS), Atmos Beds (-16 dB), Hard FX (-3 dB), Foley (-6 dB), and Electronic Risers/Drops for theatrical dynamic range."
+      }
+    ]
+  },
+  "bruce_block_chapter_arc": [
+    {
+      "chapter": 1,
+      "conflict_intensity_0_100": 45,
+      "space": "Deep -> Limited",
+      "palette_shift": "Warm amber dust + glowing gold vs. deep indigo"
+    },
+    {
+      "chapter": 2,
+      "conflict_intensity_0_100": 65,
+      "space": "Open Void -> Compressed Ambush",
+      "palette_shift": "Blinding chalk salt + steel-blue heat haze"
+    },
+    {
+      "chapter": 3,
+      "conflict_intensity_0_100": 55,
+      "space": "Intimate Forge & Court",
+      "palette_shift": "Hot 2200K molten orange vs. cool slate shadows"
+    },
+    {
+      "chapter": 4,
+      "conflict_intensity_0_100": 95,
+      "space": "Collapsing Monumental Space",
+      "palette_shift": "Smoky crimson torchlight -> hollow grey ash"
+    },
+    {
+      "chapter": 5,
+      "conflict_intensity_0_100": 80,
+      "space": "Bleached Flat Surface -> Deep Cutaway",
+      "palette_shift": "Lifeless midday glare plunging to obsidian black"
+    },
+    {
+      "chapter": 6,
+      "conflict_intensity_0_100": 75,
+      "space": "Crisp Orthogonal Excavation Grid",
+      "palette_shift": "Clean golden morning light breaking dark earth"
+    },
+    {
+      "chapter": 7,
+      "conflict_intensity_0_100": 90,
+      "space": "Extreme Macro -> Vertical Strata Loop",
+      "palette_shift": "Single brilliant gold glint swallowed by clay, sand, and twilight"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "scene_id": "SC01_awdaghust_dust_market",
+      "title": "Awdaghust Saharan Salt & Camel Market (951 CE)",
+      "chapter": 1,
+      "start_sec": 0.0,
+      "end_sec": 16.58,
+      "duration_sec": 16.58,
+      "narration_arabic": "في عام تسعمئةٍ وواحدٍ وخمسين للميلاد، وصلَ الجغرافيُّ والرحّالةُ ابنُ حوقل إلى مدينةِ أوْداغُسْت، في عمقِ الجنوبِ الصحراويّ، على بُعدِ ألفٍ وستمئة كيلومترٍ من أقربِ حاضرةٍ مغربيّة.",
+      "camera": {
+        "movement": "Wide Establishing -> Low Tracking",
+        "lens_mm": 28,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (1-pt market alley)",
+        "linear_motif": "Diagonal awnings",
+        "lighting_and_color_script": "Warm amber dust vs. deep cool slate-blue awning shadows"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Faceted leather salt sacks & wooden awning posts",
+        "midground_mg": "Back-facing low-poly Ibn Hawqal (matte charcoal mask) walking through bustling market",
+        "background_bg": "Distant mud-brick towers of Awdaghust in ochre haze",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "ExtrudeGeometry market stalls, LatheGeometry clay amphorae, faceted camel silhouettes, CanvasTexture dust banner",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_MARKET_SAHARA_BED (-16dB) + FOLEY_SAND_FOOTSTEPS + HARD_CAMEL_BELL"
+    },
+    {
+      "scene_number": 2,
+      "scene_id": "SC02_sleeve_sakk_macro",
+      "title": "Merchant's Sleeve & The 42,000-Dinar Sakk",
+      "chapter": 1,
+      "start_sec": 16.58,
+      "end_sec": 39.96,
+      "duration_sec": 23.38,
+      "narration_arabic": "هناك، وسطَ أسواقِ الغُبارِ والملحِ والإبل، رأى شيئاً أذهلَه أكثرَ من جبالِ الذهبِ نفسها. لم يكن قصراً، ولا جيشاً، ولا خزينةً حديديّة. كان قطعةَ ورقٍ صغيرةً مطويّة، يحملُها تاجرٌ في كُمِّه. صكٌّ موثّقٌ بقيمةِ اثنين وأربعين ألفَ دينارٍ ذهبيّ.",
+      "camera": {
+        "movement": "Tabletop Macro Push-In",
+        "lens_mm": 85,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Limited Space (3 crisp frontal planes)",
+        "linear_motif": "Horizontal parchment crease",
+        "lighting_and_color_script": "Raking golden rim light on glowing cream paper against obsidian shadow"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Coarse faceted linen cuff edge",
+        "midground_mg": "Folded rag-paper sakk opening to reveal crisp Arabic ink seal (42,000 dinars)",
+        "background_bg": "Soft bokeh amber market lamps",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Subdivided folded PlaneGeometry parchment with CanvasTexture iron-gall ink calligraphy, blocky faceted hand mesh",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_PARCHMENT_UNFOLD_CRISP + ELEC_SUB_DROP_HOOK"
+    },
+    {
+      "scene_number": 3,
+      "scene_id": "SC03_gold_weight_scale_diorama",
+      "title": "180kg Pure Gold vs. 4-Gram Paper Diorama",
+      "chapter": 1,
+      "start_sec": 39.96,
+      "end_sec": 55.2,
+      "duration_sec": 15.24,
+      "narration_arabic": "توقّف لحظةً لتحسبَ هذا الرقم. الدينارُ الواحدُ يزنُ أربعةَ غراماتٍ وربع. أي إنّ تلك الورقةَ الخفيفةَ التي لا يتجاوزُ وزنُها بضعةَ غرامات، كانت تُعادلُ مئةً وثمانين كيلوغراماً من الذهبِ الخالص.",
+      "camera": {
+        "movement": "High 45° Orbit Push-In",
+        "lens_mm": 50,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (dramatic tabletop plinth)",
+        "linear_motif": "Triangular gold pyramid vs. flat paper",
+        "lighting_and_color_script": "Chiaroscuro spotlight on gleaming faceted gold pile vs. dark obsidian void"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Single 4.25g struck dinar standing upright",
+        "midground_mg": "Monumental faceted brass scale where 1 tiny glowing paper balances a 180kg mound of gold dinars",
+        "background_bg": "Pitch-dark slate studio void with floating dust motes",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "InstancedMesh 4.25g gold dinars (1,200 faceted cylinders), LatheGeometry brass scale, emissive paper plane",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_GOLD_POUR_CASCADE + HARD_SCALE_BALANCE_CLANK"
+    },
+    {
+      "scene_number": 4,
+      "scene_id": "SC04_baghdad_skeptics_courtyard",
+      "title": "Baghdad Scholars' Courtyard (Disbelief)",
+      "chapter": 1,
+      "start_sec": 55.2,
+      "end_sec": 78.05,
+      "duration_sec": 22.85,
+      "narration_arabic": "كتبَ ابنُ حوقل في دهشةٍ أنّه لم يرَ في المشرقِ ولا في المغربِ صكّاً بهذا المبلغ، وأنّه حين حدّثَ الناسَ في العراقِ عن تلك الورقة، لم يُصدّقوه. والأغربُ من المبلغِ هو الجهةُ التي أصدرتْه: رجلٌ من سجلماسة، حرّرَ الصكَّ على رجلٍ آخرَ في سجلماسة.",
+      "camera": {
+        "movement": "Lateral Parallax Track behind Arches",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (repeating colonnade)",
+        "linear_motif": "Vertical Abbasid arches",
+        "lighting_and_color_script": "Cool turquoise-indigo twilight courtyard punched by warm oil-lamp pools"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Carved dark stone arch pillars passing lens",
+        "midground_mg": "Three faceless hooded Baghdad merchants leaning back in disbelief around Ibn Hawqal's ledger",
+        "background_bg": "Distant faceted Abbasid domes under night sky",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "ExtrudeGeometry pointed arches, LatheGeometry brass oil lamps, open book mesh with CanvasTexture map",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_NIGHT_COURTYARD (-18dB) + FOLEY_MURMUR_LOW + HARD_LEDGER_CLOSE"
+    },
+    {
+      "scene_number": 5,
+      "scene_id": "SC05_sahara_1600km_relief_map",
+      "title": "1,600km Lawless Sahara 3D Relief Map",
+      "chapter": 1,
+      "start_sec": 78.05,
+      "end_sec": 119.6,
+      "duration_sec": 41.55,
+      "narration_arabic": "السؤالُ الذي يُربكُ العقلَ هنا بسيطٌ جدّاً: في القرنِ العاشر، وسطَ صحراءَ شاسعةٍ بلا بنوك، ولا هواتف، ولا شرطة، ولا دولةٍ واحدةٍ تحكمُ الطريق… كيف استبدلَ تاجرٌ عاقلٌ مئةً وثمانين كيلوغراماً من الذهبِ الحقيقيّ، بقطعةِ ورقٍ لا تملكُ جيشاً يحميها؟ الإجابةُ ستقودُنا إلى أغنى مدينةٍ نسيَها التاريخُ في المغرب، وإلى خدعةٍ ماليّةٍ سبقتْ أوروبا بقرون، وإلى سرٍّ ظلّ مدفوناً تحت مقلبِ نفاياتٍ حتّى عام ألفين وخمسٍ وعشرين.",
+      "camera": {
+        "movement": "High Crane Tilt-Down + Forward Flyover",
+        "lens_mm": 24,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (aerial topographic)",
+        "linear_motif": "Diagonal golden caravan arc",
+        "lighting_and_color_script": "Deep indigo-slate night terrain with one glowing golden route thread"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Stylized compass rose & altitude dust",
+        "midground_mg": "Chunky low-poly relief map stretching from Awdaghust to Sijilmasa with a glowing 1,600km line, fading into a buried trash mound icon for 2025",
+        "background_bg": "Curved dark horizon",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Displaced low-poly terrain PlaneGeometry, TubeGeometry glowing trade route, minimalist 3D pin markers",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ELEC_MAP_SWEEP_RISER + ATMOS_HIGH_WIND (-15dB)"
+    },
+    {
+      "scene_number": 6,
+      "scene_id": "SC06_sijilmasa_oasis_threshold",
+      "title": "Threshold of Sijilmasa Gate & Wadi Ziz Oasis",
+      "chapter": 2,
+      "start_sec": 119.6,
+      "end_sec": 137.39,
+      "duration_sec": 17.79,
+      "narration_arabic": "لتفهمَ لماذا كانت الورقةُ مسألةَ حياةٍ أو موت، تخيّلْ نفسك تاجراً يقفُ عند بوّابةِ سجلماسة في القرنِ العاشر أو الرابعَ عشر. خلفَك واحةُ تافيلالت، ونهرُ زيز، والنخيل، والأسوارُ الطينيّةُ العالية. وأمامَك… لا شيء سوى الرمل.",
+      "camera": {
+        "movement": "180° Pivot Reveal (Oasis -> Empty Sand)",
+        "lens_mm": 32,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (split contrast)",
+        "linear_motif": "Vertical gate dividing lush vs. void",
+        "lighting_and_color_script": "Lush warm green-amber oasis behind vs. stark bleached blinding ochre ahead"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Faceted mud-brick gate jamb",
+        "midground_mg": "Faceless merchant silhouette standing at the three-arched threshold looking out",
+        "background_bg": "Left/rear Wadi Ziz palm groves, ahead endless featureless desert sea",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "ExtrudeGeometry three-arched gate, low-poly palm clusters, reflective water strip (waterFxLite)",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_PALM_BREEZE_TO_HARSH_WIND_CROSSFADE (-14dB)"
+    },
+    {
+      "scene_number": 7,
+      "scene_id": "SC07_lawless_frontier_horizon",
+      "title": "No Sultan, No Judge, No Currency Void",
+      "chapter": 2,
+      "start_sec": 137.39,
+      "end_sec": 161.94,
+      "duration_sec": 24.55,
+      "narration_arabic": "سجلماسة لم تكن مجرّدَ مدينةٍ في جنوبِ المغرب؛ كانت آخرَ ميناءٍ للعمرانِ قبلَ بحرٍ من الصحراءِ الكبرى. ما إن تتجاوزَ أسوارَها جنوباً، حتّى تسقطَ كلُّ القواعدِ التي تعرفُها. لا سلطانَ واحدٌ يفرضُ الأمن، لا قاضٍ يُنفّذُ حُكماً، ولا عملةٌ موحّدةٌ يقبلُها الجميع.",
+      "camera": {
+        "movement": "Slow Crane Pull-Back (Isolation)",
+        "lens_mm": 24,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Open Space (overpowering negative space)",
+        "linear_motif": "Stark flat horizon line",
+        "lighting_and_color_script": "Desaturated cold steel-blue sky crushing a thin ochre sand strip"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Broken wooden boundary post buried in sand",
+        "midground_mg": "Lone tiny caravan line shrinking into the void",
+        "background_bg": "Vast empty horizon with zero landmarks",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Faceted dune sea, weathered splintered wood post, tiny InstancedMesh caravan",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_EMPTY_DESERT_HOWL (-14dB) + ELEC_LOW_TENSION_DRONE"
+    },
+    {
+      "scene_number": 8,
+      "scene_id": "SC08_dry_desert_well_ambush",
+      "title": "The Dry Stone Well (Measured by Wells)",
+      "chapter": 2,
+      "start_sec": 161.94,
+      "end_sec": 174.19,
+      "duration_sec": 12.25,
+      "narration_arabic": "المسافةُ هنا لا تُقاسُ بالكيلومترات، بل بالآبار. إذا أخطأتْ قافلتُك موقعَ بئرٍ واحدة، أو وصلتْها فوجدتْها جافّة، انتهتِ الرحلةُ قبلَ أن تبدأ.",
+      "camera": {
+        "movement": "Vertical Tilt-Down into Dry Shaft",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Ambiguous Space (claustrophobic rim)",
+        "linear_motif": "Circular well mouth",
+        "lighting_and_color_script": "Harsh overhead sun casting pitch-black interior shadow"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Cracked limestone well coping blocks",
+        "midground_mg": "Frayed hemp rope and overturned cracked wooden bucket",
+        "background_bg": "Pitch-dark bone-dry well bottom with swirling dust",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "LatheGeometry stone well ring, TubeGeometry frayed rope, cracked bucket cylinder",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_BUCKET_CLATTER_HOLLOW + FOLEY_DRY_SAND_TRICKLE"
+    },
+    {
+      "scene_number": 9,
+      "scene_id": "SC09_ibn_battuta_winter_camp",
+      "title": "Ibn Battuta's 4-Month Caravan Assembly Camp (1351)",
+      "chapter": 2,
+      "start_sec": 174.19,
+      "end_sec": 201.46,
+      "duration_sec": 27.27,
+      "narration_arabic": "وحتّى تعرفَ حجمَ الجحيمِ الذي كانت تختصرُه تلك الورقة، انظرْ إلى ما عاشَه ابنُ بطّوطةَ نفسُه حين مرّ من هنا. وصلَ ابنُ بطّوطةَ إلى سجلماسة في خريفِ عامِ ألفٍ وثلاثمئةٍ وواحدٍ وخمسين. لم يستطعِ الانطلاقَ فوراً؛ اضطرَّ للانتظارِ أربعةَ أشهرٍ كاملةً حتّى تتجمّعَ قافلةٌ كبيرةٌ تكفي لردعِ قُطّاعِ الطرق.",
+      "camera": {
+        "movement": "Lateral Tracking Past Campfires",
+        "lens_mm": 40,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (layered tent depth)",
+        "linear_motif": "Triangular tent silhouettes",
+        "lighting_and_color_script": "Cold winter blue dusk vs. warm flickering orange campfire cores"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Dark stacked salt-trade crates & saddle rigging",
+        "midground_mg": "Faceless hooded Ibn Battuta writing by a low brazier while dozens of tents & camels assemble",
+        "background_bg": "Towering dark Sijilmasa perimeter wall",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Faceted woven tents, glowing charcoal particle emitters, stacked cargo boxes",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_CAMPFIRE_CRACKLE_NIGHT (-16dB) + FOLEY_QUILL_SCRATCH"
+    },
+    {
+      "scene_number": 10,
+      "scene_id": "SC10_taghaza_salt_city",
+      "title": "Taghaza: The City Built of Salt Slabs",
+      "chapter": 2,
+      "start_sec": 201.46,
+      "end_sec": 221.97,
+      "duration_sec": 20.51,
+      "narration_arabic": "ثمّ تحرّكوا جنوباً، فمشَوا خمسةً وعشرين يوماً متواصلةً حتّى وصلوا إلى تغازة؛ مدينةٍ غريبةٍ بيوتُها ومساجدُها مبنيّةٌ من ألواحِ الملح، وسقوفُها من جلودِ الإبل. هناك، لا أحدَ يشربُ ماءً عذباً، والملحُ يُقتطعُ كالحجارةِ ليُحمَّلَ على الجِمالِ ويُباعَ جنوباً بوزنِه ذهباً.",
+      "camera": {
+        "movement": "Low-Angle Tracking Down Salt Alley",
+        "lens_mm": 28,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Limited Space (crystalline corridor)",
+        "linear_motif": "Rigid vertical salt blocks",
+        "lighting_and_color_script": "Blinding pale chalk-white salt walls with harsh cyan-blue shadows"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Rough translucent salt-slab blocks stacked like bricks",
+        "midground_mg": "Faceted salt-block mosque with camel-hide roof stretched overhead",
+        "background_bg": "Miners prying white slabs from blinding salt pans",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Beveled crystalline BoxGeometry salt slabs (CanvasTexture mineral grain), stretched leather roof canopy",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_PICKAXE_SALT_CHIP + ATMOS_DRY_WIND_WHISTLE (-15dB)"
+    },
+    {
+      "scene_number": 11,
+      "scene_id": "SC11_erg_dunes_two_months",
+      "title": "Two Months in the Open Erg Sand Sea",
+      "chapter": 2,
+      "start_sec": 221.97,
+      "end_sec": 229.56,
+      "duration_sec": 7.59,
+      "narration_arabic": "وبعدَ تغازة؟ شهرانِ إضافيّانِ في الرملِ المفتوحِ نحو غربِ إفريقيا.",
+      "camera": {
+        "movement": "High Sweeping Aerial Track",
+        "lens_mm": 50,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (rhythmic dune waves)",
+        "linear_motif": "Sweeping S-curve dune ridges",
+        "lighting_and_color_script": "High-contrast late-afternoon amber ridges vs. deep cobalt shadow troughs"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Wind-whipped sand crest blowing across lower frame",
+        "midground_mg": "Endless serpentine caravan shadows stretching across parallel dune waves",
+        "background_bg": "Shimmering heat-haze horizon",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Procedural sine-displaced faceted dune field, wind-streak particle system",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_SAND_STORM_LOW (-14dB) + FOLEY_RHYTHMIC_CAMEL_BELLS"
+    },
+    {
+      "scene_number": 12,
+      "scene_id": "SC12_raider_ridge_target",
+      "title": "The 180kg Gold Target (Ambush POV)",
+      "chapter": 2,
+      "start_sec": 229.56,
+      "end_sec": 258.08,
+      "duration_sec": 28.52,
+      "narration_arabic": "الآن اسألْ نفسَك: لو كنتَ تحملُ مئةً وثمانين كيلوغراماً من الذهبِ على ظهورِ الجِمالِ في طريقٍ كهذا، ما الذي تفعله فعليّاً؟ أنتَ لا تنقلُ ثروة؛ أنتَ تُعلّقُ على ظهرِك لافتةً تدعو كلَّ غارةٍ في الصحراءِ لقتلِك. الذهبُ الثقيلُ كان يقتلُ التجارة. وكان لا بدَّ من اختراعٍ يجعلُ الثروةَ غيرَ مرئيّة.",
+      "camera": {
+        "movement": "Stalking Lateral Track Behind Boulders",
+        "lens_mm": 85,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (predatory compression)",
+        "linear_motif": "Jagged diagonal rock silhouette",
+        "lighting_and_color_script": "Dark backlit silhouette foreground vs. brightly lit vulnerable caravan below"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Dark faceted desert boulders and silhouettes of raiders' spears",
+        "midground_mg": "Heavily laden gold-chest camel gleaming dangerously in sunlight below",
+        "background_bg": "Empty sun-baked canyon floor",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Jagged rock formations, spear CylinderGeometry silhouettes, glinting gold-trimmed chest",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ELEC_HEARTBEAT_PULSE + HARD_SPEAR_SHIFT + FOLEY_GRAVEL_CRUNCH"
+    },
+    {
+      "scene_number": 13,
+      "scene_id": "SC13_midrarid_ziz_founding_757",
+      "title": "Founding of Sijilmasa on Wadi Ziz (757 CE)",
+      "chapter": 3,
+      "start_sec": 258.88,
+      "end_sec": 271.81,
+      "duration_sec": 12.93,
+      "narration_arabic": "هنا، تأسّستِ المعجزةُ التي حوّلتْ سجلماسة—التي بناها بنو مِدرار عام سبعمئةٍ وسبعةٍ وخمسين على ضفافِ وادي زيز—إلى محرّكِ الذهبِ الأوّلِ في العالمِ الإسلاميّ.",
+      "camera": {
+        "movement": "Crane Rise Over Rising Mud-Brick City",
+        "lens_mm": 28,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (expanding oasis)",
+        "linear_motif": "Horizontal river + vertical towers",
+        "lighting_and_color_script": "Golden dawn light flooding terracotta mud-brick ramparts and teal river water"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Flowing stylized Wadi Ziz irrigation canal",
+        "midground_mg": "Rising pisé mud-brick towers and domes of 757 CE Midrarid Sijilmasa",
+        "background_bg": "Atlas foothills in soft morning mist",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "ExtrudeGeometry fortress walls, waterFxLite river strip, low-poly date palms",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_RIVER_WATER_FLOW (-16dB) + ELEC_WARM_SWELL"
+    },
+    {
+      "scene_number": 14,
+      "scene_id": "SC14_tibr_gold_dust_problem",
+      "title": "The Tibr Problem: Impure Raw Gold Dust",
+      "chapter": 3,
+      "start_sec": 271.81,
+      "end_sec": 305.68,
+      "duration_sec": 33.87,
+      "narration_arabic": "لكنّ الصكَّ الورقيَّ وحده لم يكن يكفي. لماذا؟ لأنّ الذهبَ الذي كانت تعودُ به القوافلُ من جنوبِ الصحراءِ كان يصلُ على شكلِ «تِبر»، أي غُبارِ ذهبٍ خام. والمشكلةُ في الغُبارِ أنّ نقاءَه يختلفُ من منجمٍ إلى آخر، ومن قافلةٍ إلى قافلة. لا يمكنك أن تكتبَ ورقةً بدَينٍ ضخمٍ إذا كان ما يُقابلُها غُباراً غيرَ مضمونِ العيار.",
+      "camera": {
+        "movement": "Overhead Tabletop Macro Pan",
+        "lens_mm": 65,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Flat Space (analytical inspection)",
+        "linear_motif": "Circular bowls in grid",
+        "lighting_and_color_script": "Neutral cool workshop top-light isolating subtle color differences in gold dust"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Brass assay scoop",
+        "midground_mg": "Three leather bowls of raw 'tibr' gold dust—one bright yellow, one dull sandy, one mixed with dark grit—creating obvious visual distrust",
+        "background_bg": "Dark scarred cedar table",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "LatheGeometry bowls, 3 distinct granular particle/mesh shaders for varying purity",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "FOLEY_SAND_POUR_GRITTY + HARD_BRASS_SCOOP_CLINK"
+    },
+    {
+      "scene_number": 15,
+      "scene_id": "SC15_dar_al_sikka_furnace",
+      "title": "Dar al-Sikka: Crucible & Honeycomb Mould",
+      "chapter": 3,
+      "start_sec": 305.68,
+      "end_sec": 335.41,
+      "duration_sec": 29.73,
+      "narration_arabic": "فابتكرتْ سجلماسةُ الحلقةَ الأولى من الآلة: **دارُ السكّ**. داخلَ ورشاتٍ طينيّةٍ مُغلقةٍ تُشعلُ فيها أفرانُ الفحم، يتوقّفُ غُبارُ الذهبِ عن أن يكون غُباراً. يُوزنُ بدقّة، يُذابُ في بواتقَ فخاريّة، ثمّ يُصبُّ في قوالبَ خزفيّةٍ مُثقّبةٍ تُشبهُ خليةَ النحل، ليخرجَ أقراصاً مُتساوية، تُضربُ بعدها دنانيرَ ذهبيّةً بوزنٍ واحدٍ صارم: أربعةُ غراماتٍ وربع.",
+      "camera": {
+        "movement": "Slow Tension Push-In to Molten Pour",
+        "lens_mm": 50,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (forge interior)",
+        "linear_motif": "Diagonal volumetric light shaft",
+        "lighting_and_color_script": "Hot 2200K molten orange-gold forge glow vs. cool charcoal mud-brick shadows"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Dark iron tongs silhouette",
+        "midground_mg": "Glowing clay crucible pouring liquid gold into terracotta honeycomb mould cavities, beside a striking die stamping a 4.25g dinar",
+        "background_bg": "Blazing charcoal furnace & drifting sparks",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Custom beveled honeycomb ExtrudeGeometry mould, emissive molten stream TubeGeometry, spark particle emitter",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_FORGE_BELLOWS + HARD_MOLTEN_SIZZLE + HARD_COIN_STRIKE_RING"
+    },
+    {
+      "scene_number": 16,
+      "scene_id": "SC16_mediterranean_dinar_network",
+      "title": "The Sijilmasa Dinar Across Four Capitals",
+      "chapter": 3,
+      "start_sec": 335.41,
+      "end_sec": 360.4,
+      "duration_sec": 24.99,
+      "narration_arabic": "فجأةً، لم يعدِ الدَّينُ كلاماً عائماً. صار وزناً معياريّاً ثابتاً، يعرفُه التاجرُ في قرطبة، وفي القيروان، وفي القاهرة، وفي أوْداغُسْت. ولهذا السبب، احتكرتْ سجلماسةُ سكَّ ذهبِ السودانِ الغربيِّ قُرابةَ نصفِ قرن، وصار «الدينارُ السجلماسيّ» علامةَ جودةٍ لا يُشكّكُ فيها أحد.",
+      "camera": {
+        "movement": "Spinning Macro Coin -> Graphic Map Pull-Back",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (stylized brass-and-slate map)",
+        "linear_motif": "Radiating golden lines",
+        "lighting_and_color_script": "Rich dark indigo sea & warm parchment landmasses with glowing gold nodes"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Crisp spinning 4.25g Sijilmasa dinar",
+        "midground_mg": "Illuminated golden arcs linking Sijilmasa to Cordoba, Kairouan, Cairo, and Awdaghust",
+        "background_bg": "Stylized Mediterranean & Saharan coast",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Beveled coin CylinderGeometry with CanvasTexture Kufic engraving, animated TubeGeometry golden arcs",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_COIN_SPIN_SETTLE + ELEC_CHIME_NETWORK_PING"
+    },
+    {
+      "scene_number": 17,
+      "scene_id": "SC17_notary_court_sakk_seal",
+      "title": "The Adoul Notary Court & Named Sakk",
+      "chapter": 3,
+      "start_sec": 360.4,
+      "end_sec": 376.45,
+      "duration_sec": 16.05,
+      "narration_arabic": "الآن جاءتِ الحلقةُ الثانية: **الصكّ**. لم يكنِ الصكُّ وعداً عامّاً مكتوباً في الهواء. كان وثيقةً موثّقةً عند عدولٍ وشُهود، باسمِ تاجرٍ مُحدّدٍ في سجلماسة، لا باسمِ طائفةٍ مجهولة.",
+      "camera": {
+        "movement": "Over-the-Shoulder Slow Dolly",
+        "lens_mm": 50,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Limited Space (intimate legal chamber)",
+        "linear_motif": "Vertical wooden lattice screen",
+        "lighting_and_color_script": "Warm diagonal sunbeam slicing dust motes onto parchment"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Faceless notary's dark hood shoulder",
+        "midground_mg": "Two witnesses observing as reed qalam inscribes a specific merchant's name and presses a red-ochre seal onto the sakk",
+        "background_bg": "Carved cedar lattice window",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "ExtrudeGeometry mashrabiya screen, reed pen, brass inkwell, wax seal stamp",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "FOLEY_REED_PEN_SCRATCH + HARD_SEAL_STAMP_THUD"
+    },
+    {
+      "scene_number": 18,
+      "scene_id": "SC18_cold_calculation_chessboard",
+      "title": "Cold Calculation (Not Kindness)",
+      "chapter": 3,
+      "start_sec": 376.45,
+      "end_sec": 390.32,
+      "duration_sec": 13.87,
+      "narration_arabic": "وهنا يسألُ المشكّكُ: وماذا لو وصلتُ إلى سجلماسة، فأنكرَ التاجرُ الصكَّ ورفضَ الدفع؟ الجوابُ لم يكن طيبةَ قلبٍ ولا وعظاً أخلاقيّاً. كان حِساباً بارداً لا يرحم.",
+      "camera": {
+        "movement": "Static Locked Symmetrical Frame -> Slow Creep-In",
+        "lens_mm": 85,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Flat Space (stark confrontation)",
+        "linear_motif": "Strict vertical symmetry",
+        "lighting_and_color_script": "Hard high-contrast split lighting (half amber, half deep blue shadow)"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Rejected paper sakk sliding across stone table",
+        "midground_mg": "Faceless merchant standing rigid across from a silent row of three caravan elders",
+        "background_bg": "Stark dark geometric wall",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Minimalist symmetrical stone table, 4 faceless hooded low-poly figures",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ELEC_SILENCE_DROP + HARD_PAPER_SLIDE_STONE"
+    },
+    {
+      "scene_number": 19,
+      "scene_id": "SC19_ostracized_merchant_gate",
+      "title": "Commercial Death: Locked Out of the Caravan",
+      "chapter": 3,
+      "start_sec": 390.32,
+      "end_sec": 425.51,
+      "duration_sec": 35.19,
+      "narration_arabic": "تجارةُ الصحراءِ كانت تعتمدُ على شبكةٍ مُغلقةٍ من القوافلِ والتمويلِ المشترك. التاجرُ الذي يردُّ صكّاً موثّقاً في سجلماسة لا يخسرُ سمعتَه فقط؛ إنّه يُعدَمُ تجاريّاً. في الموسمِ القادم، لن يقبلَ أحدٌ أن يضمَّ جِمالَه إلى قافلتِه، ولن يُقرضَه أحدٌ درهماً، ولن يشتريَ منه أحدٌ ملحاً في تغازة. الصحراءُ نفسُها كانت السجن، والسمعةُ كانت الحارس.",
+      "camera": {
+        "movement": "Pull-Back Away from Lone Figure",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (widening gap)",
+        "linear_motif": "Diagonal departing caravan line",
+        "lighting_and_color_script": "Cold blue twilight swallowing the lone figure while distant caravan torches glow warm"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Closed heavy iron-studded wooden gate bars",
+        "midground_mg": "Lone disgraced merchant left standing beside one unloaded camel",
+        "background_bg": "Massive torchlit caravan departing into the night without him",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Heavy timber gate mesh, departing caravan silhouettes with warm point-light torches",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_HEAVY_GATE_SLAM + ATMOS_DISTANT_CARAVAN_FADE (-16dB)"
+    },
+    {
+      "scene_number": 20,
+      "scene_id": "SC20_six_centuries_cracking_ground",
+      "title": "Six Centuries of Hidden Wealth... Then the Crack",
+      "chapter": 3,
+      "start_sec": 425.51,
+      "end_sec": 443.96,
+      "duration_sec": 18.45,
+      "narration_arabic": "الورقةُ كانت تُخفي مئةً وثمانين كيلوغراماً من الذهبِ في كُمِّ رجلٍ واحد، فتُبطلُ مفعولَ اللصوص، وتختصرُ شهوراً من الخطر. نظامٌ عبقريٌّ دامَ ستّةَ قرونٍ كاملة… حتّى بدأتْ تتصدّعُ الأرضُ من تحتِه.",
+      "camera": {
+        "movement": "Low Ground-Level Push-In",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (tilted horizon)",
+        "linear_motif": "Jagged diagonal fissure line",
+        "lighting_and_color_script": "Warm golden sunset suddenly fractured by dark creeping shadow"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Dry cracked desert clay splitting open across the lower frame",
+        "midground_mg": "Glowing folded sakk resting on a pedestal of stacked dinars as the ground beneath fractures",
+        "background_bg": "Dark storm-slate clouds rolling over Sijilmasa",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Voronoi-fractured ground plates, glowing sakk, creeping shadow plane",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_EARTH_CRACK_RUMBLE + ELEC_TENSION_RISER_CUT"
+    },
+    {
+      "scene_number": 21,
+      "scene_id": "SC21_phantom_siege_inversion",
+      "title": "No Outside Army (Visual Misdirection)",
+      "chapter": 4,
+      "start_sec": 443.96,
+      "end_sec": 459.62,
+      "duration_sec": 15.66,
+      "narration_arabic": "حين تسمعُ عن سقوطِ مدينةٍ أسطوريّةٍ غنيّةٍ بالذهب، أوّلُ ما يخطرُ ببالِك هو جيشٌ غازٍ يحاصرُها ويحرقُها. لكنّ سجلماسةَ لم يُسقطْها عدوٌّ من الخارج.",
+      "camera": {
+        "movement": "Whip Pan Right from Empty Horizon",
+        "lens_mm": 28,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (empty battlefield)",
+        "linear_motif": "Horizontal wall line",
+        "lighting_and_color_script": "Cold steel-grey overcast sky, zero fire or banners"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Intact crenellated rampart battlements",
+        "midground_mg": "Completely empty desert plain outside the walls—no siege towers, no invading army",
+        "background_bg": "Silent dust devils spinning in the distance",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Intact mud-brick battlements, empty flat plain, subtle spinning dust particles",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ELEC_WHIP_WHOOSH + ATMOS_EERIE_SILENCE (-20dB)"
+    },
+    {
+      "scene_number": 22,
+      "scene_id": "SC22_shifting_east_trade_routes",
+      "title": "The Route Shifted East (Touat, Tlemcen, Timbuktu)",
+      "chapter": 4,
+      "start_sec": 459.62,
+      "end_sec": 483.8,
+      "duration_sec": 24.18,
+      "narration_arabic": "في القرنِ الرابعَ عشر، حدثَ شيءٌ صامتٌ وأخطرُ من أيِّ حرب: **الطريقُ تحرّك**. الذهبُ في غربِ إفريقيا لم ينفد، لكنّ القوافلَ بدأتْ تميلُ شرقاً، نحو مساراتٍ جديدةٍ تمرُّ عبر تَوات وتِلِمْسان وتُمْبُكْتُو. وكلُّ قافلةٍ تتّجهُ شرقاً كانت تسحبُ معها شريانَ الحياةِ من سجلماسة.",
+      "camera": {
+        "movement": "Top-Down Tilt-Down Map Shift",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Flat-to-Deep Map Transition",
+        "linear_motif": "Curving eastern river of gold",
+        "lighting_and_color_script": "Sijilmasa dimming to cold dead grey while eastern routes ignite bright gold"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Dark map border frame",
+        "midground_mg": "Illuminated Saharan map where the golden trade stream physically detaches from Sijilmasa and flows east to Touat, Tlemcen, and Timbuktu",
+        "background_bg": "Deep navy parchment ocean",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Animated shader/TubeGeometry dimming western line & brightening eastern line, faceted city icons",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ELEC_POWER_DOWN_HUM + FOLEY_SAND_SHIFT"
+    },
+    {
+      "scene_number": 23,
+      "scene_id": "SC23_empty_treasury_ibn_khaldun",
+      "title": "Depleted Resources & Ibn Khaldun's Verdict",
+      "chapter": 4,
+      "start_sec": 483.8,
+      "end_sec": 511.68,
+      "duration_sec": 27.88,
+      "narration_arabic": "لم تعدِ المدينةُ البوّابةَ الوحيدة. ضاقتْ مواردُها، وازدادتْ الضرائبُ والمنافساتُ السياسيّةُ بين السلاطينِ والوُلاةِ على ما تبقّى من ثروتِها. وحين كتبَ ابنُ خلدون عن سقوطِها، اختصرَ المأساةَ في سببٍ جافٍّ وصادق: نفادُ المواردِ وتحوّلُ المسار. ثمّ جاءتِ اللحظةُ التي أنهتْ ستّةَ قرونٍ في ليلةٍ واحدة.",
+      "camera": {
+        "movement": "Slow Lateral Track Across Empty Scales",
+        "lens_mm": 50,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Limited Space (hollow interior)",
+        "linear_motif": "Vertical empty columns",
+        "lighting_and_color_script": "Cold desaturated dust shafts cutting across empty stone counters"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Dust-covered brass balance scale tipped empty",
+        "midground_mg": "Silent mint courtyard with cold dead charcoal pits and Ibn Khaldun's open chronicle",
+        "background_bg": "Dark shadowy colonnade",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Tipped brass scale, cold grey ash pit, open leather-bound chronicle",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_HOLLOW_HALL_TONE (-18dB) + FOLEY_SINGLE_COIN_DROP"
+    },
+    {
+      "scene_number": 24,
+      "scene_id": "SC24_1393_revolt_torchlit_square",
+      "title": "1393: The Night the City Turned on Its Governor",
+      "chapter": 4,
+      "start_sec": 511.68,
+      "end_sec": 528.38,
+      "duration_sec": 16.7,
+      "narration_arabic": "في عامِ ألفٍ وثلاثمئةٍ وثلاثةٍ وتسعين، وبعدَ وفاةِ السلطانِ المرينيِّ أبي العبّاس، انفجرَ الغضبُ داخلَ المدينة. ثارَ أهلُ سجلماسةَ على واليهم الجديد، فقتلوه. ولكنّهم لم يتوقّفوا عند هذا الحدّ.",
+      "camera": {
+        "movement": "Handheld-Style Low Push-In",
+        "lens_mm": 28,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (crowded plaza)",
+        "linear_motif": "Chaotic diagonal torches",
+        "lighting_and_color_script": "Fierce 2000K crimson-orange torchlight slashing across dark indigo night"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Silhouetted raised wooden staves and flickering torches",
+        "midground_mg": "Angry crowd of faceless hooded citizens surging toward the governor's fortified kasbah gate",
+        "background_bg": "Towering dark mud-brick citadel",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "InstancedMesh hooded silhouettes, dynamic orange flickering point lights, kasbah doors",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_CROWD_ROAR_DISTANT (-14dB) + HARD_TORCH_WHOOSH + HARD_DOOR_RAM"
+    },
+    {
+      "scene_number": 25,
+      "scene_id": "SC25_citizens_tearing_down_walls",
+      "title": "Tearing Down Their Own Walls Stone by Stone",
+      "chapter": 4,
+      "start_sec": 528.38,
+      "end_sec": 549.6,
+      "duration_sec": 21.22,
+      "narration_arabic": "خوفاً من أن يعودَ أيُّ حاكمٍ جديدٍ ليحكمَهم من خلفِ تلك الحصون، أمسكَ السكّانُ بالمعاولِ والحبال، وهدموا أسوارَ سجلماسةَ العاليةَ بأيديهم. المدينةُ التي لم يقدرْ عليها الغُزاة، فكّكَها أهلُها حجراً حجراً، ثمّ تركوها وتفرّقوا في القُصورِ والقرى المحصّنةِ حول الواحة.",
+      "camera": {
+        "movement": "Low-Angle Wide + Impact Micro-Shake",
+        "lens_mm": 24,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (monumental collapse)",
+        "linear_motif": "Diagonal taut ropes & falling blocks",
+        "lighting_and_color_script": "Smoky amber firelight against freezing slate-blue sky"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Taut hemp ropes staked in sand & tumbling mud-brick chunks",
+        "midground_mg": "Citizens pulling down Sijilmasa's own ramparts from the inside as a huge wall section crashes into dust",
+        "background_bg": "Massive billowing dust plume",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Physics-animated falling pisé wall blocks, taut TubeGeometry ropes, dense dust cloud particles",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_ROPE_STRAIN_CREAK + HARD_WALL_COLLAPSE_MASSIVE"
+    },
+    {
+      "scene_number": 26,
+      "scene_id": "SC26_leo_africanus_1511_ruins",
+      "title": "Leo Africanus (1511): Silent Waterwheels of the Ziz",
+      "chapter": 4,
+      "start_sec": 549.6,
+      "end_sec": 580.68,
+      "duration_sec": 31.08,
+      "narration_arabic": "بعدَ أكثرَ من قرن، وتحديداً في عامِ ألفٍ وخمسمئةٍ وأحدَ عشر، زارَ الرحّالةُ الحسنُ الوزّان—المعروفُ بليونَ الإفريقيّ—واحةَ تافيلالت. وقفَ أمامَ ما تبقّى من المدينة، فكتبَ بحسرةٍ أنّه رأى بقايا أسوارٍ شاهقةٍ فخمة، وآثارَ مساجدَ ومدارسَ وسواقٍ كانت تجرُّ الماءَ من نهرِ زيز… لكنّ المدينةَ نفسَها كانت خاويةً على عروشِها.",
+      "camera": {
+        "movement": "Slow Crane Glide Over Abandoned Ruins",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (melancholic ruin)",
+        "linear_motif": "Broken vertical arches & still circle",
+        "lighting_and_color_script": "Pale golden-hour amber fading into cool violet dusk"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Stopped, splintered wooden waterwheel (noria) half-buried in dry silt",
+        "midground_mg": "Faceless Leo Africanus pausing beside towering broken walls and empty madrasa arches",
+        "background_bg": "Scattered fortified qsur villages on the distant oasis edge",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "LatheGeometry broken wooden waterwheel, ruined arches, distant cluster of small blocky qsur",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_LONELY_WIND (-16dB) + FOLEY_WOOD_CREAK_DRY"
+    },
+    {
+      "scene_number": 27,
+      "scene_id": "SC27_18th_century_alaouite_revival",
+      "title": "18th-Century Alaouite Revival Over Old Foundations",
+      "chapter": 5,
+      "start_sec": 581.48,
+      "end_sec": 610.26,
+      "duration_sec": 28.78,
+      "narration_arabic": "قد تظنُّ أنّ القصةَ انتهتْ عام ألفٍ وثلاثمئةٍ وثلاثةٍ وتسعين. لكنّ سجلماسةَ رفضتْ أن تموتَ مرّةً واحدة. في القرنين السابعَ عشرَ والثامنَ عشر، عادتْ إليها الحياةُ جزئيّاً في العهدِ العلويّ، وأعادَ السلطانُ مولاي إسماعيل بناءَ أجزاءٍ منها، حتّى بُنيتْ أحياءٌ سكنيّةٌ ومدرسةٌ فوقَ الطبقاتِ القديمةِ ومحيطِ المسجدِ العتيق.",
+      "camera": {
+        "movement": "Vertical Tilt-Up From Buried Layer to New Houses",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Limited Space (layered strata)",
+        "linear_motif": "Stacked horizontal eras",
+        "lighting_and_color_script": "Warm sunlit terracotta plaster & vibrant painted cedarwood accents"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Partially visible medieval stone threshold beneath the street",
+        "midground_mg": "18th-century Alaouite courtyard houses and madrasa built directly atop the ancient mosque precinct",
+        "background_bg": "Sunlit Tafilalt palm skyline",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Blocky courtyard patio houses, painted cedar beams (CanvasTexture polychrome), sunlit mud plaster",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ATMOS_QUIET_OASIS_DAY (-17dB) + FOLEY_DISTANT_HAMMER_WOOD"
+    },
+    {
+      "scene_number": 28,
+      "scene_id": "SC28_1818_ait_atta_final_blow",
+      "title": "1818: The Final Destruction by the Ait Atta",
+      "chapter": 5,
+      "start_sec": 610.26,
+      "end_sec": 635.95,
+      "duration_sec": 25.69,
+      "narration_arabic": "لكنّ الضربةَ القاضيةَ جاءتْ في عامِ ألفٍ وثمانمئةٍ وثمانيةَ عشر. اجتاحتْ قبائلُ آيت عطّا الموقعَ في هجمةٍ عنيفةٍ سحقتْ ما كان ما يزالُ قائماً من المباني. وبعدَ ذلك التاريخ، حين مرّ الرحّالةُ الأوروبيّون بالمنطقةِ في القرنِ التاسعَ عشر، لم يجدوا مدينةً يذكرونَها أصلًا.",
+      "camera": {
+        "movement": "Fast Lateral Chase Track Behind Burning Pillars",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (strobing parallax)",
+        "linear_motif": "Jagged diagonal smoke & spears",
+        "lighting_and_color_script": "Blazing orange-red embers against choking ash-grey smoke"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Scorched adobe pillars strobing rapidly across lens",
+        "midground_mg": "Collapsing 18th-century madrasa roof and cracked white dome under assault",
+        "background_bg": "Wall of dark smoke erasing the skyline",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Collapsing cedar beam geometry, ash/ember particle storm, cracked plaster dome",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "HARD_TIMBER_CRASH + HARD_FIRE_ROAR + ELEC_LOW_IMPACT_BOOM"
+    },
+    {
+      "scene_number": 29,
+      "scene_id": "SC29_creeping_sand_and_landfill",
+      "title": "Buried by Oblivion: Sand Quarry & Garbage Dump",
+      "chapter": 5,
+      "start_sec": 635.95,
+      "end_sec": 672.06,
+      "duration_sec": 36.11,
+      "narration_arabic": "وهنا بدأتِ المرحلةُ الأكثرُ إيلاماً في تاريخِ سجلماسة. لم تُدمَّرِ المدينةُ بالحربِ هذه المرّة، بل بالنسيان. زحفَ الرملُ ببطءٍ على الجدرانِ المنخفضة، ولم يبقَ ظاهراً للعينِ إلّا بابٌ بثلاثةِ أقواس، وقُبّةٌ بيضاءُ صغيرة، وتلالٌ ترابيّةٌ يظنُّ العابرُ أنّها طبيعيّة. ومع توسّعِ العمرانِ الحديثِ قربَ الريصاني، تحوّلَ موقعُ أغنى مدينةٍ في تاريخِ المغربِ الوسيط إلى مقلعٍ لاستخراجِ رملِ البناء، ومقلبٍ للنفاياتِ والأزبال.",
+      "camera": {
+        "movement": "Locked-Camera Time-Jump Crossfade -> Slow Drift",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Flat-to-Bleak Space",
+        "linear_motif": "Low flat rubble horizon",
+        "lighting_and_color_script": "Harsh bleached midday white glare (5800K), desaturated lifeless grey-ochre"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Faceted torn plastic bags, rusted scrap, and dumped rubble",
+        "midground_mg": "Low crumbling ruins, three-arched Bab gate, small white dome, and raw sand-quarry scoop marks",
+        "background_bg": "Modern Rissani outskirts in flat heat haze",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Low-poly plastic/trash debris meshes, quarry pit excavation cut, bleached terrain shader",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "FOLEY_PLASTIC_WIND_FLAP + ATMOS_HARSH_EMPTY_DAY (-15dB)"
+    },
+    {
+      "scene_number": 30,
+      "scene_id": "SC30_99_percent_underground_cutaway",
+      "title": "99% Underground: The Vertical Strata Cutaway",
+      "chapter": 5,
+      "start_sec": 672.06,
+      "end_sec": 700.7,
+      "duration_sec": 28.64,
+      "narration_arabic": "فكّرْ في هذه المفارقةِ القاسية: المدينةُ التي كانت تُحرّكُ ذهبَ قارّةٍ كاملة، وتُصدرُ صكوكاً يُحكى عنها في بغداد، صارَ الناسُ يرمونَ فوقَها أكياسَ البلاستيكِ والردم، بينما بقيَ تسعةٌ وتسعون بالمئةِ منها مدفوناً تحتَ التراب، كأنّها لم تكن سوى أسطورةٍ في كتبِ الرحّالة. إلى أن جاءَ عامُ ألفين وأربعٍ وعشرين.",
+      "camera": {
+        "movement": "Slow Elevator Descent Below Ground Plane",
+        "lens_mm": 35,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Limited Space (cross-section diagram)",
+        "linear_motif": "Horizontal stratified earth bands",
+        "lighting_and_color_script": "Harsh daylight top-edge plunging into deep subterranean indigo-black"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Crisp earth cutaway walls framing left and right",
+        "midground_mg": "Four stacked layers—modern trash -> windblown sand -> 18th-c rubble -> massive shadowed medieval foundations (99% buried)",
+        "background_bg": "Deep underground darkness with faint 2024 warm spark",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Layered stratigraphic cross-section geometry, buried stone wall silhouettes, falling soil particles",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ELEC_SUBTERRANEAN_DESCENT_BASS + HARD_TROWEL_SCRAPE_2024"
+    },
+    {
+      "scene_number": 31,
+      "scene_id": "SC31_2025_insap_excavation_grid",
+      "title": "2024–2025 INSAP Moroccan Excavation (9,000 m²)",
+      "chapter": 6,
+      "start_sec": 700.7,
+      "end_sec": 749.73,
+      "duration_sec": 49.03,
+      "narration_arabic": "بين عامي ألفين وأربعٍ وعشرين وألفين وخمسٍ وعشرين، نزلتْ إلى الموقعِ بعثةٌ أثريّةٌ مغربيّةٌ مئةً بالمئة من المعهدِ الوطنيّ لعلومِ الآثارِ والتراث، بإشرافٍ علميٍّ بدأه الأستاذُ لحسن تاوشيخت ثمّ واصلتْه الأستاذةُ أسماء القاسمي. كانت هذه أوسعَ عمليّةِ تنقيبٍ في سجلماسةَ منذ سبعينيّاتِ القرنِ الماضي، وغطّت قُرابةَ تسعةِ آلافِ مترٍ مربّعٍ في قلبِ النواةِ الحضريّةِ للمدينة. حين أزاحَ الباحثون طبقاتِ الأزبالِ والرملِ والردمِ الحديث، لم يجدوا مجرّدَ جدرانٍ مُتهالكة. وجدوا طبقاتٍ زمنيّةً متراصّةً فوقَ بعضِها كصفحاتِ كتابٍ يمتدُّ لأكثرَ من عشرةِ قرون.",
+      "camera": {
+        "movement": "High Crane Reveal Sweeping Across Grid",
+        "lens_mm": 28,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (geometric dig grid)",
+        "linear_motif": "Crisp white orthogonal grid lines",
+        "lighting_and_color_script": "Clean crisp morning raking sunlight (4200K) slicing away shadows"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Taut white archaeological grid strings & wooden stakes",
+        "midground_mg": "9,000 m² cleanly excavated trench with faceless Moroccan archaeologists brushing away layers",
+        "background_bg": "Thin dark line of modern trash & sand still visible along the upper trench rim",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Orthogonal grid strings (TubeGeometry), stepped excavation trenches, brushes & measuring rods",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "FOLEY_BRUSH_SWEEP_EARTH + ATMOS_MORNING_DIG_BREEZE (-16dB)"
+    },
+    {
+      "scene_number": 32,
+      "scene_id": "SC32_oldest_mosque_2620m2",
+      "title": "Morocco's Oldest Dated Mosque (2,620 m², 8th–9th c.)",
+      "chapter": 6,
+      "start_sec": 749.73,
+      "end_sec": 797.57,
+      "duration_sec": 47.84,
+      "narration_arabic": "الاكتشافُ الأوّلُ هزّ الخريطةَ التاريخيّةَ للمغرب: أُسسُ مسجدٍ ضخمٍ من العصرِ الوسيط، تبلغُ مساحتُه ألفين وستمئةٍ وعشرين متراً مربّعاً، ويتّسعُ لنحوِ ألفين وستمئةِ مصلٍّ. المذهلُ ليس حجمَه فقط، بل عمرَه. المسجدُ يضمُّ طبقاتِ بناءٍ متعاقبةً من العهدِ العلويّ، والمرينيّ، والموحّديّ، والمرابطيّ، وصولاً إلى المسجدِ الأصليِّ الذي بُنيَ في عهدِ أبي المنتصرِ اليسع، أواخرَ القرنِ الثامنِ وبدايةِ القرنِ التاسعِ للميلاد. بمعنى أوضح: قبلَ القرويّين في فاس، وقبلَ الجامعِ الكبيرِ في سلا، كان هذا المسجدُ قائماً هنا، ليُعلنَ الفريقُ الأثريُّ أنّه **أقدمُ مسجدٍ مؤرّخٍ في المغرب**.",
+      "camera": {
+        "movement": "Rising Architectural Reveal + Dynasty Strata Glow",
+        "lens_mm": 24,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (monumental floorplan)",
+        "linear_motif": "Grid of rhythmic column bases",
+        "lighting_and_color_script": "Warm golden morning light illuminating each historical dynasty layer in sequence"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Excavated mihrab foundation wall",
+        "midground_mg": "Full 2,620 m² mosque floorplan (2,600 worshippers) with glowing architectural ghost-outlines cycling Alaouite -> Marinid -> Almohad -> Almoravid -> 8th-c Midrarid original",
+        "background_bg": "Sunlit Tafilalt horizon",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "2,620m² column-base grid, translucent wireframe/cel architectural ghost layers per dynasty",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ELEC_LAYER_SHIMMER_ASCEND + ATMOS_RESONANT_SPACE (-15dB)"
+    },
+    {
+      "scene_number": 33,
+      "scene_id": "SC33_stucco_cedar_and_12_houses",
+      "title": "Midrarid Stucco, Gilded Cedar & 12 Alaouite Houses",
+      "chapter": 6,
+      "start_sec": 797.57,
+      "end_sec": 848.76,
+      "duration_sec": 51.19,
+      "narration_arabic": "وحولَ المسجد، خرجتْ من تحتِ الترابِ كنوزٌ أُخرى: نقوشٌ جبسيّةٌ مدراريّةٌ بزخارفَ هندسيّةٍ ونباتيّةٍ وخطيّةٍ تُعدُّ أقدمَ شواهدِ الفنِّ الإسلاميِّ المعروفةِ في المغرب. ومئاتُ القطعِ من خشبِ الأرزِ الملوّنِ والمُذهّبِ بماءِ الذهبِ من القرنِ الثامنَ عشرَ في المدرسةِ العلويّة. بل وحيٌّ سكنيٌّ علويٌّ متكاملٌ من اثني عشرَ منزلاً حولَ أفنيةٍ داخليّة، ما زالتْ فيه الأواني، والأدوات، وحتّى نوى التمرِ والحبوبِ التي أكلَها سكّانُه قبلَ قرون. لكنّ الاكتشافَ الذي يُغلقُ دائرةَ قصّتِنا لم يكن مسجداً ولا قصراً. كان شيئاً صغيراً، بحجمِ كفِّ اليد.",
+      "camera": {
+        "movement": "Smooth Lateral Museum-Trench Track",
+        "lens_mm": 50,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Limited Space (curated artifact reveal)",
+        "linear_motif": "Geometric Islamic tracery",
+        "lighting_and_color_script": "Focused warm museum-grade raking light on polychrome cedar & carved plaster"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Carved 8th-c Midrarid geometric stucco fragment",
+        "midground_mg": "Painted & gold-leaf 18th-c cedarwood beams beside the 12 excavated Alaouite patio houses containing clay pots and preserved date pits",
+        "background_bg": "Shaded trench wall",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "CanvasTexture carved stucco relief, gilded polychrome cedar planks, 12 miniature courtyard floorplans, clay pots",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "FOLEY_SOFT_BRUSH_DETAIL + ELEC_CURIOSITY_RISER"
+    },
+    {
+      "scene_number": 34,
+      "scene_id": "SC34_honeycomb_mould_gold_discovery",
+      "title": "The Ceramic Honeycomb Minting Mould & Real Gold",
+      "chapter": 7,
+      "start_sec": 848.76,
+      "end_sec": 887.96,
+      "duration_sec": 39.2,
+      "narration_arabic": "في الطبقاتِ نفسِها، غيرَ بعيدٍ عن المسجد، أخرجَ المنقّبون قطعةً من الخزفِ المحروقِ مليئةً بتجاويفَ دائريةٍ متجاورة، تُشبهُ خليةَ النحل. وحين فحصوا قاعَ تلك التجاويفِ بدقّة… وجدوا فيها **آثارَ ذهبٍ حقيقيّ**. كان ذلك قالبَ سكِّ الدنانيرِ السجلماسيّة. أوّلَ دليلٍ مادّيٍّ ملموسٍ في تاريخِ المغربِ على وجودِ ورشةٍ لسكِّ الذهب، وثانيَ اكتشافٍ من نوعِه في قارّةِ إفريقيا كلِّها بعدَ مدينةِ تادمكّة في مالي.",
+      "camera": {
+        "movement": "Extreme Macro Slow Push-In",
+        "lens_mm": 100,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Limited Space (razor-shallow macro)",
+        "linear_motif": "Hexagonal honeycomb cavities",
+        "lighting_and_color_script": "Single sharp warm morning sunbeam igniting gold flecks inside dark damp clay"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Tip of fine archaeologist brush pulling back",
+        "midground_mg": "Cracked terracotta honeycomb coin mould resting in excavated clay, with microscopic genuine gold residue gleaming inside its cavities",
+        "background_bg": "Soft bokeh trench earth",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "High-detail beveled terracotta honeycomb mould, specular metallic gold residue shader, damp clay impression",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "FOLEY_BRUSH_REVEAL + HARD_METALLIC_SHIMMER_RESONANT"
+    },
+    {
+      "scene_number": 35,
+      "scene_id": "SC35_full_circle_gold_under_rubbish",
+      "title": "Full Circle: The Gold Still in the Clay Under the Rubbish",
+      "chapter": 7,
+      "start_sec": 887.96,
+      "end_sec": 934.26,
+      "duration_sec": 46.3,
+      "narration_arabic": "لألفِ عام، كانت دارُ سكِّ سجلماسةَ مجرّدَ سطورٍ في كتبِ ابنِ حوقل وابنِ بطّوطة. واليوم، بين أيدينا القالبُ الذي صُبَّ فيه الذهبُ نفسُه. تذكّرْ الآن تلك الورقةَ التي بدأنا بها في الثانيةِ الأولى: الصكَّ الذي ساوى مئةً وثمانين كيلوغراماً من الذهبِ في جيبِ تاجرٍ وسطَ الصحراء. الورقةُ تحلّلتْ منذ قرون، والقوافلُ اختفتْ، والأسوارُ هدمَها أهلُها، وتسعةٌ وتسعون بالمئةِ من المدينةِ ما زالَ نائماً تحتَ الأرض. لكنّ الذهبَ الذي جعلَ الناسَ يثقونَ في قطعةِ ورق… ما زالَ عالقاً في الطين. تحتَ الرمل، وتحتَ النفايات.",
+      "camera": {
+        "movement": "Slow Vertical Pull-Up Through Strata (Clay -> Sand -> Rubbish)",
+        "lens_mm": 50,
+        "vfov_max_deg": 50,
+        "motivation": "Strictly motivated by narrative shift or spatial reveal; zero repeated room re-framing."
+      },
+      "visual_structure_bruce_block": {
+        "space": "Deep Space (vertical inversion)",
+        "linear_motif": "Horizontal buried layers closing frame",
+        "lighting_and_color_script": "Warm gold glint shrinking into dark clay as sand and modern rubbish close above"
+      },
+      "staging_3_plane": {
+        "foreground_fg": "Single gleaming gold cavity in the terracotta mould",
+        "midground_mg": "Camera pulls slowly upward through damp clay, then yellow sand, then modern discarded rubbish on the surface—while a ghost silhouette of the 951 CE folded paper fades cleanly into black",
+        "background_bg": "Quiet Saharan twilight",
+        "grounding_rule": "y = 0 contact shadows enforced; zero visible character faces (matte charcoal mask / rear 3/4 silhouette)."
+      },
+      "strata_3d_build_recipe": {
+        "procedural_meshes": "Seamless vertical strata stack (mould -> clay -> sand -> rubbish) + subtle translucent sakk ghost overlay",
+        "mesh_budget_cap": 35,
+        "dispose_on_chapter_exit": true
+      },
+      "cinema_sfx_spotting": "ELEC_RESONANT_OUD_FINAL_NOTE + ATMOS_DESERT_WIND_FADE_OUT (-14dB)"
+    }
+  ]
+}

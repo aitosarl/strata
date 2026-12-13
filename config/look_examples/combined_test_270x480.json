@@ -1,0 +1,85 @@
+{
+  "shotId": "vol_test_270x480",
+  "title": "Combined Volumetric Test Scene (270x480 — All 8 Features Active)",
+  "t0": 0.0,
+  "t1": 4.0,
+  "renderMode": "scene3d",
+  "setId": "set_g_volumetric_test",
+  "camera": {
+    "posStart": [-1.2, 2.8, 11.4],
+    "posEnd": [1.4, 3.1, 10.6],
+    "targetStart": [0.0, 3.6, -1.5],
+    "targetEnd": [0.0, 3.7, -1.5],
+    "fovStart": 54,
+    "fovEnd": 52,
+    "easing": "linear",
+    "fStop": 5.6,
+    "focalLengthMm": 32,
+    "breatheAmp": 0.0
+  },
+  "gradeWarmth": 0.08,
+  "look": {
+    "depthAlpha": true,
+    "wind": {
+      "enabled": true,
+      "direction": [0.94, 0.0, 0.34],
+      "speed": 6.2,
+      "turbulence": 0.42,
+      "heightGradient": 0.09,
+      "gustFreq": 0.32
+    },
+    "volumetric": {
+      "enabled": true,
+      "preset": "dry_dust",
+      "maxSteps": 64,
+      "density": 0.36,
+      "color": "#d6b485",
+      "scattering": 0.64,
+      "heightFalloff": 0.04,
+      "baseHeight": 0.0,
+      "noiseScale": 0.28,
+      "boundsMin": [-12, 0, -12],
+      "boundsMax": [12, 13, 10],
+      "useNoiseVolume": true,
+      "noiseVolumeUrl": "/assets/volumetrics/noise_128_rgba.bin",
+      "helical": {
+        "enabled": true,
+        "center": [0.4, 0.0, -3.2],
+        "height": 12.5,
+        "waistRadius": 1.15,
+        "flareRadius": 3.8,
+        "waistHeightRatio": 0.24,
+        "spinSpeed": 1.6,
+        "twistPerMeter": 0.72,
+        "wallNoise": 0.38,
+        "spiralGrooves": 5.0
+      },
+      "godRays": {
+        "enabled": true,
+        "shaftStrength": 1.55,
+        "sunDirection": [0.46, 0.38, -0.80],
+        "sunColor": "#ffd085",
+        "decay": 0.82
+      }
+    },
+    "streakParticles": {
+      "enabled": true,
+      "preset": "blown_dust",
+      "count": 900,
+      "color": "#f4d8ae",
+      "opacity": 0.74,
+      "streakLength": 0.13,
+      "minWidthPx": 1.2,
+      "boundsMin": [-9, 0.1, -6],
+      "boundsMax": [9, 11, 10],
+      "fallSpeed": -1.8,
+      "seed": 7711
+    },
+    "subFrameAccum": {
+      "enabled": true,
+      "samples": 4,
+      "shutterAngle": 180,
+      "fps": 24
+    }
+  }
+}

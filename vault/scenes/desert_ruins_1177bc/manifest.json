@@ -1,0 +1,67 @@
+{
+  "sceneId": "desert_ruins_1177bc",
+  "name": "Bronze Age Sandstone Temple",
+  "description": "Verified multi-plane desert temple colonnade with fallen foreground drums, twin braziers, sandstone obelisk, and stepped ziggurat horizon.",
+  "channelId": "coral_comic",
+  "styleMode": "coral_comic",
+  "environment": "desert_ruins",
+  "tags": ["ancient", "desert", "temple", "myth", "coral", "documentary"],
+  "groundedY0Bounds": {
+    "minY": 0,
+    "maxY": 12.2,
+    "verified": true
+  },
+  "actors": [
+    {
+      "id": "temple-scholar",
+      "archetype": "scholar",
+      "startPos": [-1.8, 0, -0.8],
+      "endPos": [0.2, 0, -0.5],
+      "facingRad": 0.35,
+      "motion": "raise_prop",
+      "prop": "scroll"
+    }
+  ],
+  "props": [
+    { "id": "ruins-obelisk", "kind": "obelisk", "pos": [2.8, 0, -2.6], "rotY": 0.25, "scale": 1 },
+    { "id": "ruins-brazier", "kind": "brazier", "pos": [-2.9, 0, 1.2], "rotY": 0, "scale": 1 }
+  ],
+  "cameraStart": { "pos": [-5.2, 2.2, 7.4], "target": [0.4, 1.7, -2.2] },
+  "cameraEnd": { "pos": [-1.6, 1.85, 4.4], "target": [0.2, 1.55, -0.8] },
+  "fov": 46,
+  "fovEnd": 37,
+  "lighting": {
+    "keyColor": "#F48C6A",
+    "keyIntensity": 2.4,
+    "keyAzimuthDeg": 40,
+    "keyElevationDeg": 38,
+    "fillColor": "#17325E",
+    "ambientFill": 0.92,
+    "rimColor": "#F48C6A",
+    "rimAngleDeg": -142,
+    "rimIntensity": 1.65,
+    "shadowContrast": 1.32
+  },
+  "weather": {
+    "particleType": "dust",
+    "particleIntensity": 0.55,
+    "fogDensity": 0.019,
+    "fogColor": "#D6826C",
+    "windSpeed": 1.15,
+    "windAngleDeg": 18,
+    "atmosphereMood": "amber_dust"
+  },
+  "vfx": {
+    "shakeIntensity": 0.14,
+    "whipPanBlur": 0.08,
+    "filmGrain": true,
+    "grainAmount": 0.1,
+    "halftonePrint": false,
+    "vignette": false,
+    "beatBurst": "radial_pulse",
+    "burstIntensity": 0.45
+  },
+  "creativeIntent": "Reuse proven Bronze Age temple layout with coral-peach highlights and cobalt shadows while iterating camera beats.",
+  "verified": true,
+  "createdAt": "2026-12-01T12:10:00Z"
+}

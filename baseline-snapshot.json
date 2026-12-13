@@ -1,0 +1,428 @@
+{
+  "scriptId": "brussels_1894",
+  "seed": 189401,
+  "fps": 24,
+  "beatCount": 5,
+  "samples": [
+    {
+      "chId": "cel_comic",
+      "frame": 0,
+      "beatId": "b-01",
+      "camPos": [
+        -9.19302,
+        2.54464,
+        9.39809
+      ],
+      "camTarget": [
+        0.00244,
+        1.79812,
+        -1.5
+      ],
+      "fov": 44,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyIntensity": 2.35,
+      "fogDensity": 0.024,
+      "shake": 0.18
+    },
+    {
+      "chId": "cel_comic",
+      "frame": 15,
+      "beatId": "b-01",
+      "camPos": [
+        -8.62328,
+        2.49066,
+        8.99948
+      ],
+      "camTarget": [
+        0.07429,
+        1.78228,
+        -1.41455
+      ],
+      "fov": 43.51172,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyIntensity": 2.35,
+      "fogDensity": 0.024,
+      "shake": 0.18
+    },
+    {
+      "chId": "cel_comic",
+      "frame": 45,
+      "beatId": "b-01",
+      "camPos": [
+        -4.51004,
+        2.04571,
+        6.10761
+      ],
+      "camTarget": [
+        0.59751,
+        1.64847,
+        -0.80068
+      ],
+      "fov": 40.00391,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyIntensity": 2.35,
+      "fogDensity": 0.024,
+      "shake": 0.18
+    },
+    {
+      "chId": "cel_comic",
+      "frame": 120,
+      "beatId": "b-03",
+      "camPos": [
+        1.95194,
+        1.74142,
+        1.75129
+      ],
+      "camTarget": [
+        1.60068,
+        1.5255,
+        -2
+      ],
+      "fov": 34.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyIntensity": 2.35,
+      "fogDensity": 0.024,
+      "shake": 0.42
+    },
+    {
+      "chId": "cel_comic",
+      "frame": 210,
+      "beatId": "b-05",
+      "camPos": [
+        3.54111,
+        2.90872,
+        4.60276
+      ],
+      "camTarget": [
+        0.47415,
+        1.66387,
+        -1.78984
+      ],
+      "fov": 39.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyIntensity": 2.35,
+      "fogDensity": 0.024,
+      "shake": 0.15
+    },
+    {
+      "chId": "cel_comic",
+      "frame": 300,
+      "beatId": "b-05",
+      "camPos": [
+        7.79392,
+        6.29616,
+        10.60332
+      ],
+      "camTarget": [
+        -0.00213,
+        1.89866,
+        -2.5
+      ],
+      "fov": 46,
+      "caption": [
+        "BEFORE",
+        "DAWN."
+      ],
+      "keyIntensity": 2.35,
+      "fogDensity": 0.024,
+      "shake": 0.15
+    },
+    {
+      "chId": "night_noir",
+      "frame": 0,
+      "beatId": "b-01",
+      "camPos": [
+        -9.19058,
+        2.54277,
+        9.39742
+      ],
+      "camTarget": [
+        0.0033,
+        1.79747,
+        -1.5
+      ],
+      "fov": 41,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyIntensity": 2.45,
+      "fogDensity": 0.036,
+      "shake": 0.18
+    },
+    {
+      "chId": "night_noir",
+      "frame": 15,
+      "beatId": "b-01",
+      "camPos": [
+        -8.62223,
+        2.49126,
+        9.00029
+      ],
+      "camTarget": [
+        0.07466,
+        1.78249,
+        -1.41455
+      ],
+      "fov": 40.51172,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyIntensity": 2.45,
+      "fogDensity": 0.036,
+      "shake": 0.18
+    },
+    {
+      "chId": "night_noir",
+      "frame": 45,
+      "beatId": "b-01",
+      "camPos": [
+        -4.51195,
+        2.04404,
+        6.10915
+      ],
+      "camTarget": [
+        0.59684,
+        1.64789,
+        -0.80068
+      ],
+      "fov": 37.00391,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyIntensity": 2.45,
+      "fogDensity": 0.036,
+      "shake": 0.18
+    },
+    {
+      "chId": "night_noir",
+      "frame": 120,
+      "beatId": "b-03",
+      "camPos": [
+        1.95262,
+        1.74192,
+        1.75175
+      ],
+      "camTarget": [
+        1.60092,
+        1.52567,
+        -2
+      ],
+      "fov": 31.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyIntensity": 2.45,
+      "fogDensity": 0.036,
+      "shake": 0.42
+    },
+    {
+      "chId": "night_noir",
+      "frame": 210,
+      "beatId": "b-05",
+      "camPos": [
+        3.54182,
+        2.90932,
+        4.60264
+      ],
+      "camTarget": [
+        0.4744,
+        1.66408,
+        -1.78984
+      ],
+      "fov": 36.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyIntensity": 2.45,
+      "fogDensity": 0.036,
+      "shake": 0.15
+    },
+    {
+      "chId": "night_noir",
+      "frame": 300,
+      "beatId": "b-05",
+      "camPos": [
+        7.79179,
+        6.29482,
+        10.60448
+      ],
+      "camTarget": [
+        -0.00287,
+        1.89819,
+        -2.5
+      ],
+      "fov": 43,
+      "caption": [
+        "BEFORE",
+        "DAWN."
+      ],
+      "keyIntensity": 2.45,
+      "fogDensity": 0.036,
+      "shake": 0.15
+    },
+    {
+      "chId": "coral_comic",
+      "frame": 0,
+      "beatId": "b-01",
+      "camPos": [
+        -9.19302,
+        2.54464,
+        9.39809
+      ],
+      "camTarget": [
+        0.00244,
+        1.79812,
+        -1.5
+      ],
+      "fov": 44,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyIntensity": 2.5,
+      "fogDensity": 0.015,
+      "shake": 0.18
+    },
+    {
+      "chId": "coral_comic",
+      "frame": 15,
+      "beatId": "b-01",
+      "camPos": [
+        -8.62328,
+        2.49066,
+        8.99948
+      ],
+      "camTarget": [
+        0.07429,
+        1.78228,
+        -1.41455
+      ],
+      "fov": 43.51172,
+      "caption": [
+        "BRUSSELS.",
+        "1894."
+      ],
+      "keyIntensity": 2.5,
+      "fogDensity": 0.015,
+      "shake": 0.18
+    },
+    {
+      "chId": "coral_comic",
+      "frame": 45,
+      "beatId": "b-01",
+      "camPos": [
+        -4.51004,
+        2.04571,
+        6.10761
+      ],
+      "camTarget": [
+        0.59751,
+        1.64847,
+        -0.80068
+      ],
+      "fov": 40.00391,
+      "caption": [
+        "MIDNIGHT",
+        "CHIMES."
+      ],
+      "keyIntensity": 2.5,
+      "fogDensity": 0.015,
+      "shake": 0.18
+    },
+    {
+      "chId": "coral_comic",
+      "frame": 120,
+      "beatId": "b-03",
+      "camPos": [
+        1.95194,
+        1.74142,
+        1.75129
+      ],
+      "camTarget": [
+        1.60068,
+        1.5255,
+        -2
+      ],
+      "fov": 34.5,
+      "caption": [
+        "UNDER",
+        "THE",
+        "ARCH."
+      ],
+      "keyIntensity": 2.5,
+      "fogDensity": 0.015,
+      "shake": 0.42
+    },
+    {
+      "chId": "coral_comic",
+      "frame": 210,
+      "beatId": "b-05",
+      "camPos": [
+        3.54111,
+        2.90872,
+        4.60276
+      ],
+      "camTarget": [
+        0.47415,
+        1.66387,
+        -1.78984
+      ],
+      "fov": 39.6875,
+      "caption": [
+        "THE",
+        "CASE",
+        "VANISHED."
+      ],
+      "keyIntensity": 2.5,
+      "fogDensity": 0.015,
+      "shake": 0.15
+    },
+    {
+      "chId": "coral_comic",
+      "frame": 300,
+      "beatId": "b-05",
+      "camPos": [
+        7.79392,
+        6.29616,
+        10.60332
+      ],
+      "camTarget": [
+        -0.00213,
+        1.89866,
+        -2.5
+      ],
+      "fov": 46,
+      "caption": [
+        "BEFORE",
+        "DAWN."
+      ],
+      "keyIntensity": 2.5,
+      "fogDensity": 0.015,
+      "shake": 0.15
+    }
+  ]
+}

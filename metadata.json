@@ -1,0 +1,6 @@
+{
+  "name": "Encre",
+  "description": "100% code-only deterministic 2D European comic-book animation and compositing engine with procedural ink strokes, cel shading, hatching, multi-plane 2.5D camera grammar, and offline MP4 export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
